@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family="'DejaVu Sans', 'Liberation Sans', Arial, Helvetica, sans-serif">
+<rect width="1200" height="600" fill="#ffffff"/>
+<text x="40" y="58" font-size="30" font-weight="700" fill="#14233a">The date on the calendar and the day off that was announced</text>
+<text x="40" y="92" font-size="19" fill="#5a6677">UAE, days between the Umm al-Qura calendar date and the public holiday as announced. Zero: the same day.</text>
+<line x1="150" x2="1160" y1="480.0" y2="480.0" stroke="#e2e7ee" stroke-width="1"/>
+<text x="138" y="485.0" font-size="15" text-anchor="end" font-weight="400" fill="#5a6677">2 days earlier</text>
+<line x1="150" x2="1160" y1="414.0" y2="414.0" stroke="#e2e7ee" stroke-width="1"/>
+<text x="138" y="419.0" font-size="15" text-anchor="end" font-weight="400" fill="#5a6677">1 day earlier</text>
+<line x1="150" x2="1160" y1="348.0" y2="348.0" stroke="#5a6677" stroke-width="2"/>
+<text x="138" y="353.0" font-size="15" text-anchor="end" font-weight="700" fill="#14233a">calendar date</text>
+<line x1="150" x2="1160" y1="282.0" y2="282.0" stroke="#e2e7ee" stroke-width="1"/>
+<text x="138" y="287.0" font-size="15" text-anchor="end" font-weight="400" fill="#5a6677">1 day later</text>
+<line x1="150" x2="1160" y1="216.0" y2="216.0" stroke="#e2e7ee" stroke-width="1"/>
+<text x="138" y="221.0" font-size="15" text-anchor="end" font-weight="400" fill="#5a6677">2 days later</text>
+<line x1="150" x2="1160" y1="150.0" y2="150.0" stroke="#e2e7ee" stroke-width="1"/>
+<text x="138" y="155.0" font-size="15" text-anchor="end" font-weight="400" fill="#5a6677">3 days later</text>
+<text x="200.5" y="514" font-size="16" text-anchor="middle" fill="#14233a">2017</text>
+<circle cx="185.5" cy="348.0" r="7" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
+<text x="301.5" y="514" font-size="16" text-anchor="middle" fill="#14233a">2018</text>
+<line x1="286.5" x2="286.5" y1="348.0" y2="216.0" stroke="#1757ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="286.5" cy="216.0" r="9" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
+<text x="286.5" y="200.0" font-size="15" font-weight="700" text-anchor="middle" fill="#14233a">+2</text>
+<line x1="316.5" x2="316.5" y1="348.0" y2="480.0" stroke="#f47230" stroke-width="5" stroke-linecap="round"/>
+<circle cx="316.5" cy="480.0" r="9" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="332.5" y="485.0" font-size="15" font-weight="700" fill="#14233a">−2</text>
+<text x="402.5" y="514" font-size="16" text-anchor="middle" fill="#14233a">2019</text>
+<circle cx="387.5" cy="348.0" r="7" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
+<circle cx="417.5" cy="348.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="503.5" y="514" font-size="16" text-anchor="middle" fill="#14233a">2020</text>
+<line x1="488.5" x2="488.5" y1="348.0" y2="150.0" stroke="#1757ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="488.5" cy="150.0" r="9" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
+<text x="488.5" y="134.0" font-size="15" font-weight="700" text-anchor="middle" fill="#14233a">+3</text>
+<circle cx="518.5" cy="348.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="604.5" y="514" font-size="16" text-anchor="middle" fill="#14233a">2021</text>
+<line x1="589.5" x2="589.5" y1="348.0" y2="150.0" stroke="#1757ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="589.5" cy="150.0" r="9" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
+<text x="589.5" y="134.0" font-size="15" font-weight="700" text-anchor="middle" fill="#14233a">+3</text>
+<line x1="619.5" x2="619.5" y1="348.0" y2="150.0" stroke="#f47230" stroke-width="5" stroke-linecap="round"/>
+<circle cx="619.5" cy="150.0" r="9" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="619.5" y="134.0" font-size="15" font-weight="700" text-anchor="middle" fill="#14233a">+3</text>
+<text x="705.5" y="514" font-size="16" text-anchor="middle" fill="#14233a">2022</text>
+<circle cx="690.5" cy="348.0" r="7" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
+<circle cx="720.5" cy="348.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="806.5" y="514" font-size="16" text-anchor="middle" fill="#14233a">2023</text>
+<line x1="791.5" x2="791.5" y1="348.0" y2="216.0" stroke="#1757ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="791.5" cy="216.0" r="9" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
+<text x="791.5" y="200.0" font-size="15" font-weight="700" text-anchor="middle" fill="#14233a">+2</text>
+<line x1="821.5" x2="821.5" y1="348.0" y2="216.0" stroke="#f47230" stroke-width="5" stroke-linecap="round"/>
+<circle cx="821.5" cy="216.0" r="9" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="821.5" y="200.0" font-size="15" font-weight="700" text-anchor="middle" fill="#14233a">+2</text>
+<text x="907.5" y="514" font-size="16" text-anchor="middle" fill="#14233a">2024</text>
+<circle cx="892.5" cy="348.0" r="7" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
+<circle cx="922.5" cy="348.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="1008.5" y="514" font-size="16" text-anchor="middle" fill="#14233a">2025</text>
+<line x1="993.5" x2="993.5" y1="348.0" y2="282.0" stroke="#1757ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="993.5" cy="282.0" r="9" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
+<text x="993.5" y="266.0" font-size="15" font-weight="700" text-anchor="middle" fill="#14233a">+1</text>
+<line x1="1023.5" x2="1023.5" y1="348.0" y2="282.0" stroke="#f47230" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1023.5" cy="282.0" r="9" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="1023.5" y="266.0" font-size="15" font-weight="700" text-anchor="middle" fill="#14233a">+1</text>
+<text x="1109.5" y="514" font-size="16" text-anchor="middle" fill="#14233a">2026</text>
+<line x1="1094.5" x2="1094.5" y1="348.0" y2="414.0" stroke="#1757ac" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1094.5" cy="414.0" r="9" fill="#1757ac" stroke="#ffffff" stroke-width="2"/>
+<text x="1110.5" y="419.0" font-size="15" font-weight="700" fill="#14233a">−1</text>
+<line x1="1124.5" x2="1124.5" y1="348.0" y2="150.0" stroke="#f47230" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1124.5" cy="150.0" r="9" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="1124.5" y="134.0" font-size="15" font-weight="700" text-anchor="middle" fill="#14233a">+3</text>
+<circle cx="48" cy="573" r="8" fill="#1757ac"/>
+<text x="64" y="578" font-size="15" fill="#5a6677">Islamic New Year</text>
+<circle cx="225.6" cy="573" r="8" fill="#f47230"/>
+<text x="241.6" y="578" font-size="15" fill="#5a6677">Prophet's birthday</text>
+<text x="1160" y="578" font-size="15" text-anchor="end" fill="#5a6677">Data: Taza (taza.ae) from official UAE holiday announcements</text>
+</svg>

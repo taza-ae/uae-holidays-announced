@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" width="1200" height="610" font-family="'DejaVu Sans', 'Liberation Sans', Arial, Helvetica, sans-serif">
+<rect width="1200" height="610" fill="#ffffff"/>
+<text x="40" y="58" font-size="30" font-weight="700" fill="#14233a">How much notice a UAE public holiday comes with</text>
+<text x="40" y="92" font-size="19" fill="#5a6677">Days from the announcement to the first day off, private sector. One dot for each year; the bar is the median.</text>
+<line x1="300.0" x2="300.0" y1="142" y2="500" stroke="#e2e7ee" stroke-width="1"/>
+<text x="300.0" y="526" font-size="15" text-anchor="middle" fill="#5a6677">0</text>
+<line x1="405.0" x2="405.0" y1="142" y2="500" stroke="#e2e7ee" stroke-width="1"/>
+<text x="405.0" y="526" font-size="15" text-anchor="middle" fill="#5a6677">5</text>
+<line x1="510.0" x2="510.0" y1="142" y2="500" stroke="#e2e7ee" stroke-width="1"/>
+<text x="510.0" y="526" font-size="15" text-anchor="middle" fill="#5a6677">10</text>
+<line x1="615.0" x2="615.0" y1="142" y2="500" stroke="#e2e7ee" stroke-width="1"/>
+<text x="615.0" y="526" font-size="15" text-anchor="middle" fill="#5a6677">15</text>
+<line x1="720.0" x2="720.0" y1="142" y2="500" stroke="#e2e7ee" stroke-width="1"/>
+<text x="720.0" y="526" font-size="15" text-anchor="middle" fill="#5a6677">20</text>
+<line x1="825.0" x2="825.0" y1="142" y2="500" stroke="#e2e7ee" stroke-width="1"/>
+<text x="825.0" y="526" font-size="15" text-anchor="middle" fill="#5a6677">25</text>
+<line x1="930.0" x2="930.0" y1="142" y2="500" stroke="#e2e7ee" stroke-width="1"/>
+<text x="930.0" y="526" font-size="15" text-anchor="middle" fill="#5a6677">30</text>
+<line x1="1035.0" x2="1035.0" y1="142" y2="500" stroke="#e2e7ee" stroke-width="1"/>
+<text x="1035.0" y="526" font-size="15" text-anchor="middle" fill="#5a6677">35</text>
+<line x1="1140.0" x2="1140.0" y1="142" y2="500" stroke="#e2e7ee" stroke-width="1"/>
+<text x="1140.0" y="526" font-size="15" text-anchor="middle" fill="#5a6677">40+</text>
+<text x="720.0" y="552" font-size="15" text-anchor="middle" fill="#5a6677">days of notice</text>
+<text x="282" y="183.0" font-size="19" text-anchor="end" fill="#14233a">Eid al-Fitr</text>
+<text x="282" y="204.0" font-size="14" text-anchor="end" fill="#5a6677">median 8 days, 10 years</text>
+<rect x="465.0" y="161.0" width="6" height="48" rx="3" fill="#f47230"/>
+<circle cx="363.0" cy="185.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="447.0" cy="185.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="447.0" cy="171.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="447.0" cy="199.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="468.0" cy="185.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="468.0" cy="171.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="489.0" cy="185.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="489.0" cy="171.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="531.0" cy="185.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="804.0" cy="185.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<text x="282" y="253.0" font-size="19" text-anchor="end" fill="#14233a">Arafat Day and Eid al-Adha</text>
+<text x="282" y="274.0" font-size="14" text-anchor="end" fill="#5a6677">median 7.5 days, 10 years</text>
+<rect x="454.5" y="231.0" width="6" height="48" rx="3" fill="#f47230"/>
+<circle cx="342.0" cy="255.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="405.0" cy="255.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="447.0" cy="255.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="447.0" cy="241.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="447.0" cy="269.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="468.0" cy="255.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="468.0" cy="241.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="468.0" cy="269.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="468.0" cy="227.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="1077.0" cy="255.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<text x="282" y="323.0" font-size="19" text-anchor="end" fill="#14233a">Islamic New Year</text>
+<text x="282" y="344.0" font-size="14" text-anchor="end" fill="#5a6677">median 8.5 days, 10 years</text>
+<rect x="475.5" y="301.0" width="6" height="48" rx="3" fill="#f47230"/>
+<circle cx="342.0" cy="325.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="405.0" cy="325.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="426.0" cy="325.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="468.0" cy="325.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="468.0" cy="311.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="489.0" cy="325.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="510.0" cy="325.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="531.0" cy="325.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="552.0" cy="325.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="552.0" cy="311.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<text x="282" y="393.0" font-size="19" text-anchor="end" fill="#14233a">Prophet's birthday</text>
+<text x="282" y="414.0" font-size="14" text-anchor="end" fill="#5a6677">median 11 days, 9 years</text>
+<rect x="528.0" y="371.0" width="6" height="48" rx="3" fill="#f47230"/>
+<circle cx="384.0" cy="395.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="384.0" cy="381.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="426.0" cy="395.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="510.0" cy="395.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="531.0" cy="395.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="531.0" cy="381.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="531.0" cy="409.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="552.0" cy="395.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="741.0" cy="395.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<text x="282" y="463.0" font-size="19" text-anchor="end" fill="#14233a">National Day</text>
+<text x="282" y="484.0" font-size="14" text-anchor="end" fill="#5a6677">median 12 days, 10 years</text>
+<rect x="549.0" y="441.0" width="6" height="48" rx="3" fill="#f47230"/>
+<circle cx="468.0" cy="465.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="489.0" cy="465.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="510.0" cy="465.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="510.0" cy="451.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="510.0" cy="479.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="594.0" cy="465.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="594.0" cy="451.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="636.0" cy="465.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="699.0" cy="465.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="1140.0" cy="465.0" r="7" fill="#1757ac" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1160" y="588" font-size="15" text-anchor="end" fill="#5a6677">Data: Taza (taza.ae) from official UAE holiday announcements</text>
+</svg>
