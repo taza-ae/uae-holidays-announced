@@ -27,7 +27,7 @@ jobs:
           python3 tools/watch.py --out new.md | tee out.txt
           echo "state=$(head -n 1 out.txt)" >> "$GITHUB_OUTPUT"
       - name: Open an issue, or add to the open one
-        if: startsWith(steps.watch.outputs.state, 'new:') && steps.watch.outputs.state != 'new: 0'
+        if: "${{ startsWith(steps.watch.outputs.state, 'new:') && steps.watch.outputs.state != 'new: 0' }}"
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
