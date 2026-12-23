@@ -1,0 +1,16 @@
+{
+  "name": "uae-holidays-announced",
+  "version": "1.0.0",
+  "description": "UAE public holidays as officially announced, for the federal government and the private sector, each date with its source",
+  "type": "module",
+  "exports": "./js/index.js",
+  "main": "./js/index.js",
+  "files": ["js/index.js", "js/data.js", "LICENSE.md", "NOTICE"],
+  "scripts": { "test": "node --test tests/functions.test.mjs" },
+  "engines": { "node": ">=18" },
+  "keywords": ["uae", "dubai", "holidays", "public-holidays", "eid", "working-days", "weekend", "calendar"],
+  "author": "Taza <info@taza.ae> (https://taza.ae)",
+  "license": "MIT",
+  "homepage": "https://github.com/taza-ae/uae-holidays-announced",
+  "repository": { "type": "git", "url": "git+https://github.com/taza-ae/uae-holidays-announced.git" }
+}

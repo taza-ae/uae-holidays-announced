@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uae-holidays-announced"
+version = "1.0.0"
+description = "UAE public holidays as officially announced, for the federal government and the private sector, each date with its source"
+readme = "python/README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Taza", email = "info@taza.ae" }]
+keywords = ["uae", "dubai", "holidays", "public holidays", "eid", "working days", "weekend", "calendar"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Office/Business :: Scheduling",
+]
+
+[project.urls]
+Homepage = "https://taza.ae"
+Repository = "https://github.com/taza-ae/uae-holidays-announced"
+Sources = "https://github.com/taza-ae/uae-holidays-announced/blob/main/data/announcements.csv"
+
+[tool.setuptools.packages.find]
+where = ["python"]
+
+[tool.setuptools.package-data]
+uae_holidays_announced = ["data.json"]
