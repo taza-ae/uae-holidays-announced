@@ -202,5 +202,8 @@
   },
   "CITATION.cff": {
     "description": "How to cite the dataset."
+  },
+  "NOTICE": {
+    "description": "Attribution notice."
   }
 }
