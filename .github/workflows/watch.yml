@@ -1,0 +1,39 @@
+# Holiday dates in the UAE are announced a week or two ahead, so the table has to be watched.
+# Twice a week this job reads the news agency's sitemap and, when a holiday announcement is not yet a source in
+# data/announcements.csv, opens an issue with the headlines. A person reads the announcement and adds the row:
+# the job never changes the data.
+name: Look for new holiday announcements
+
+on:
+  schedule:
+    - cron: "17 6 * * 1,4"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read the sitemap
+        id: watch
+        run: |
+          python3 tools/watch.py --out new.md | tee out.txt
+          echo "state=$(head -n 1 out.txt)" >> "$GITHUB_OUTPUT"
+      - name: Open an issue, or add to the open one
+        if: startsWith(steps.watch.outputs.state, 'new:') && steps.watch.outputs.state != 'new: 0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open=$(gh issue list --state open --search "New holiday announcement in:title" --json number --jq '.[0].number')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file new.md
+          else
+            gh issue create --title "New holiday announcement to add" --body-file new.md
+          fi

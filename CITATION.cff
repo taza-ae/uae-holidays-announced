@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Source: Taza (https://taza.ae), uae-holidays-announced. If you use these dates, please cite them as below and link to https://taza.ae."
+type: dataset
+title: "UAE public holidays, as announced: federal government and private sector, with sources"
+abstract: >-
+  Public holidays of the United Arab Emirates since 2017 on the days that were officially announced, for the federal government and for the private sector, one row for each holiday, year and sector with the announcing body, the date of the announcement, the source page and a quoted sentence. With the date computed in advance on the Umm al-Qura calendar for comparison, days off, long weekends, the differences between the two sectors, the changes of rule and of weekend, and functions for Python and JavaScript that answer from the announcements only.
+authors:
+  - name: "Taza"
+    website: "https://taza.ae/"
+    email: "info@taza.ae"
+version: "1.0.0"
+date-released: "2026-12-23"
+url: "https://github.com/taza-ae/uae-holidays-announced"
+repository-code: "https://github.com/taza-ae/uae-holidays-announced"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - UAE
+  - Dubai
+  - public holidays
+  - Eid al-Fitr
+  - Eid al-Adha
+  - Hijri calendar
+  - working days
+  - weekend
+  - open data

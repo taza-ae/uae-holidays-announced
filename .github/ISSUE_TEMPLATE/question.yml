@@ -1,0 +1,11 @@
+name: A question about the functions or the method
+description: An answer from the Python or JavaScript functions that you did not expect, or a question about how a table is built.
+title: "[question] "
+labels: ["question"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What you ran, what you expected and what you got
+    validations:
+      required: true

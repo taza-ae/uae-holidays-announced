@@ -1,0 +1,28 @@
+name: A date looks wrong, or an announcement is missing
+description: A holiday whose days differ from the official announcement, or a new announcement that is not in the table yet.
+title: "[data] "
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. A row changes only on the strength of an official page: the news agency, the ministry, the federal HR authority or the legislation portal. A press report helps to find it.
+  - type: input
+    id: row
+    attributes:
+      label: Year, holiday and sector
+      description: For example 2026, Eid al-Adha, private sector.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Address of the official announcement
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What the announcement says and what the table says
+    validations:
+      required: true
