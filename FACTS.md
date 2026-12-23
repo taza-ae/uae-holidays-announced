@@ -3,7 +3,7 @@
 Each line below is written by `tools/facts.py` from the tables in `data/`. Quote any of them with the credit line
 "Source: Taza (https://taza.ae), uae-holidays-announced".
 
-1. The table holds 137 announced holidays for 2017 to 2026 and the first of 2027, one row for each holiday, year and sector. 129 rest on an official page (the state news agency, the two ministries' sites, the legislation portal) and 8 on a press report of the announcement.
+1. The table holds 137 announced holidays for 2017 to 2026 and the first of 2027, one row for each holiday, year and sector. 129 rest on an official page (the state news agency, the sites of the two bodies that issue the circulars, the legislation portal) and 8 on a press report of the announcement.
 2. Of 21 one-day Hijri holidays in 2017 to 2026 (Islamic New Year, the Prophet's birthday, Isra and Mi'raj), 8 were given on the date the Umm al-Qura calendar shows in advance. 5 fell one day away and 8 two or three days away.
 3. The day off was three days after the calendar date 4 times: Islamic New Year 2020 (calendar 20 Aug, day off Sunday 23 Aug); Islamic New Year 2021 (calendar 9 Aug, day off Thursday 12 Aug); Prophet's Birthday 2021 (calendar 18 Oct, day off Thursday 21 Oct); Prophet's Birthday 2026 (calendar 25 Aug, day off Friday 28 Aug).
 4. Taking every Hijri holiday with the rule of its year, the announced days were exactly the days a calendar computed in advance gives in 28 of 41 cases for the private sector and 22 of 41 for the federal government.

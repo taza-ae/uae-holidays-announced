@@ -58,7 +58,7 @@ def facts():
     official = sum(r["source_type"] == "official" for r in ann)
     out["coverage"] = (f"The table holds {len(ann)} announced holidays for {first} to {last} and the first of {int(last) + 1}, "
                        f"one row for each holiday, year and sector. {official} rest on an official page "
-                       f"(the state news agency, the two ministries' sites, the legislation portal) and {len(ann) - official} on a press report of the announcement.")
+                       f"(the state news agency, the sites of the two bodies that issue the circulars, the legislation portal) and {len(ann) - official} on a press report of the announcement.")
 
     one = [h for h in private if h["holiday"] in ONE_DAY]
     shift = Counter(int(h["shift_days"]) for h in one)
