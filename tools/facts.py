@@ -113,6 +113,12 @@ def facts():
     comm = sorted(int(h["year"]) for h in private if h["holiday"] == "commemoration_day")
     out["commemoration"] = (f"Commemoration Day was a day off for the last time in {comm[-1]}. It is not on the Cabinet's list from {comm[-1] + 1}, "
                             f"and Isra and Mi'raj was a holiday for the last time in {max(int(h['year']) for h in private if h['holiday'] == 'isra_miraj')}.")
+    lib = table("library_check.csv")
+    pri = [r for r in lib if r["sector"] == "private"]
+    pub = [r for r in lib if r["sector"] == "public"]
+    out["library"] = (f"Set against the Python `holidays` library, version {lib[0]['version']}, the announced days are the same for "
+                      f"{sum(r['exact'] == 'yes' for r in pri)} of {len(pri)} private-sector years and {sum(r['exact'] == 'yes' for r in pub)} of {len(pub)} federal years; "
+                      f"over the ten years {sum(int(r['only_announced']) for r in pub)} federal days off are not in it and {sum(int(r['only_in_library']) for r in pub)} of its days were not days off.")
     return out, {"first": first, "last": last, "one": one, "pri_years": pri_years, "pub_years": pub_years}
 
 
@@ -138,7 +144,7 @@ def readme_block(f, x):
           "| Year | Private: days off | of them working days | Federal: days off | of them working days | Longest break, private | federal |", "|---|---|---|---|---|---|---|"]
     for pri, pub in zip(x["pri_years"], x["pub_years"]):
         o.append(f"| {pri['year']} | {pri['days_off']} | {pri['working_days_off']} | {pub['days_off']} | {pub['working_days_off']} | {pri['longest_break_days']} days | {pub['longest_break_days']} days |")
-    o += ["", f["sectors"], "", END]
+    o += ["", f["sectors"], "", f["library"] + " Year by year: [`data/library_check.csv`](data/library_check.csv).", "", END]
     return "\n".join(o)
 
 

@@ -197,6 +197,15 @@ class Derived(unittest.TestCase):
         self.assertEqual(rows[("2022", "eid_al_fitr")]["public_only_dates"], "2022-05-05;2022-05-06")
         self.assertEqual(rows[("2025", "eid_al_fitr")]["same"], "yes")
 
+    def test_library_check_adds_up_and_matches_the_days_off(self):
+        days = table("days_off.csv")
+        for r in table("library_check.csv"):
+            mine = [d for d in days if d["sector"] == r["sector"] and d["date"][:4] == r["year"]]
+            self.assertEqual(len(mine), int(r["announced_days"]), (r["year"], r["sector"]))
+            self.assertEqual(int(r["same_days"]) + int(r["only_announced"]), int(r["announced_days"]))
+            self.assertEqual(int(r["same_days"]) + int(r["only_in_library"]), int(r["library_days"]))
+            self.assertEqual(r["exact"] == "yes", r["only_announced"] == "0" and r["only_in_library"] == "0")
+
     def test_text_columns_hold_only_known_words(self):
         for r in table("holidays.csv"):
             self.assertIn(r["holiday"], build.NAMES)

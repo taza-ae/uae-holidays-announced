@@ -123,3 +123,18 @@ Dates are `YYYY-MM-DD`. `sector` is `public` (federal government) or `private`. 
 | `what_went_wrong` | What its UAE calendar had |
 | `what_the_announcements_say` | What the official record says |
 | `fix_sent` | The change proposed to the project |
+
+## library_check.csv
+
+Written by `tools/check_library.py`. The library's `public` category is compared with the private sector, and
+`public` plus `government` with the federal government.
+
+| Column | Meaning |
+|---|---|
+| `library`, `version` | The library compared and its version |
+| `year`, `sector` | Calendar year and sector |
+| `announced_days`, `library_days` | Days off in this table and in the library |
+| `same_days` | Days in both |
+| `only_announced`, `only_in_library` | Days in one and not the other |
+| `exact` | `yes` when the two sets are the same |
+| `only_announced_dates`, `only_in_library_dates` | Those dates, separated by `;` |

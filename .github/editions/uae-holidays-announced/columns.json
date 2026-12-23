@@ -1,0 +1,206 @@
+{
+  "announcements.csv": {
+    "description": "UAE public holidays as officially announced: one row for each holiday, year and sector, with the announcing body, the date of the announcement, the source page and a quoted sentence. Kept by hand.",
+    "columns": {
+      "year": "Year of the occasion",
+      "holiday": "Holiday key",
+      "sector": "`public` or `private`",
+      "start": "First and last day of the holiday as announced",
+      "end": "First and last day of the holiday as announced",
+      "work_resumes": "The day work resumes, where the announcement states it",
+      "hijri_basis": "The Hijri days the holiday marks, for Hijri holidays",
+      "left_to_moon": "`yes` when the announcement left the start or the end to the moon sighting",
+      "applies_to": "`all`, or the group the leave was for",
+      "announced_on": "Date of the announcement, or of the cited page where the circular's own date is not given",
+      "issuer": "Body that announced it: FAHR, MoHRE, UAE Cabinet and others",
+      "source_type": "`official` or `press`",
+      "source_url": "The page the row rests on",
+      "source_title": "The page the row rests on",
+      "quote": "One sentence from that page that states the dates",
+      "confidence": "`high`: the page states the dates of the row. `medium`: part of the row is worked out",
+      "note": "What else the announcement says, and how a worked-out date was reached"
+    }
+  },
+  "rules.csv": {
+    "description": "Changes of rule, advance lists and one-off arrangements for UAE public holidays and the weekend, each with its source. Kept by hand.",
+    "columns": {
+      "announced_on": "Date of the decision or of the page",
+      "effective_from": "Date from which it applies",
+      "kind": "`rule`, `advance_list`, `weekend` or `one_off`",
+      "title": "What changed, in one line",
+      "issuer": "As in `announcements.csv`",
+      "source_type": "As in `announcements.csv`",
+      "source_url": "As in `announcements.csv`",
+      "source_title": "As in `announcements.csv`",
+      "quote": "As in `announcements.csv`",
+      "note": "As in `announcements.csv`"
+    }
+  },
+  "holidays.csv": {
+    "description": "The announced holidays with days, working days, days of notice and the date computed in advance on the Umm al-Qura calendar.",
+    "columns": {
+      "year": "From the announcement",
+      "holiday": "From the announcement",
+      "name": "From the announcement",
+      "sector": "From the announcement",
+      "start": "From the announcement",
+      "end": "From the announcement",
+      "days": "Days from `start` to `end`",
+      "working_days": "Of them, days not on the weekend of that sector and date",
+      "first_weekday": "Weekdays of `start` and `end`",
+      "last_weekday": "Weekdays of `start` and `end`",
+      "announced_on": "Date of the announcement and days from it to `start`",
+      "notice_days": "Date of the announcement and days from it to `start`",
+      "left_to_moon": "From the announcement",
+      "applies_to": "From the announcement",
+      "hijri_date": "First Hijri day of the rule for that holiday and year",
+      "calendar_start": "The days the rule names, placed with the Umm al-Qura calendar, or the fixed dates",
+      "calendar_end": "The days the rule names, placed with the Umm al-Qura calendar, or the fixed dates",
+      "tabular_start": "The same first day on the tabular Islamic calendar",
+      "calendar_days": "Number of calendar days",
+      "calendar_days_off": "How many of them were in the announced holiday",
+      "as_calendar": "`yes` when the announced days are exactly the calendar days",
+      "shift_days": "For a one-day holiday: day off minus calendar date, in days",
+      "extra_days": "Announced days that are not calendar days",
+      "issuer": "From the announcement",
+      "source_type": "From the announcement",
+      "source_url": "From the announcement"
+    }
+  },
+  "days_off.csv": {
+    "description": "One row for each day off and sector.",
+    "columns": {
+      "date": "The day off",
+      "weekday": "The day off",
+      "sector": "`public` or `private`",
+      "year": "The holiday it belongs to",
+      "holiday": "The holiday it belongs to",
+      "name": "The holiday it belongs to",
+      "weekend": "`yes` when the day was a weekend day for that sector anyway",
+      "source_url": "The announcement"
+    }
+  },
+  "by_year.csv": {
+    "description": "Days off, working days off and long weekends by year and sector.",
+    "columns": {
+      "year": "Calendar year and sector",
+      "sector": "Calendar year and sector",
+      "complete": "`no` for a year whose holidays are not all announced yet",
+      "holidays": "Holidays of that year",
+      "days_off": "Holiday days that fall in the year",
+      "on_weekend": "Of them, on the weekend and not",
+      "working_days_off": "Of them, on the weekend and not",
+      "long_weekends": "Runs of three or more days off that start in the year, and the longest",
+      "longest_break_days": "Runs of three or more days off that start in the year, and the longest",
+      "lunar_holidays": "Hijri holidays, and how many were exactly on the calendar days",
+      "lunar_as_calendar": "Hijri holidays, and how many were exactly on the calendar days",
+      "median_notice_days": "Median days of notice for the Hijri holidays"
+    }
+  },
+  "public_vs_private.csv": {
+    "description": "Each holiday of each year with the federal government and the private sector side by side.",
+    "columns": {
+      "year": "The holiday",
+      "holiday": "The holiday",
+      "name": "The holiday",
+      "public_start": "Federal government",
+      "public_end": "Federal government",
+      "public_days": "Federal government",
+      "private_start": "Private sector",
+      "private_end": "Private sector",
+      "private_days": "Private sector",
+      "same": "`yes` when the days are the same",
+      "public_only_days": "Days only one sector had",
+      "public_only_working_days": "Days only one sector had",
+      "private_only_days": "Days only one sector had",
+      "public_only_dates": "Those dates, separated by `;`",
+      "private_only_dates": "Those dates, separated by `;`"
+    }
+  },
+  "long_weekends.csv": {
+    "description": "Runs of three or more days off in a row that hold a public holiday.",
+    "columns": {
+      "year": "Year of the first holiday in the run, and sector",
+      "sector": "Year of the first holiday in the run, and sector",
+      "start": "The run of days off",
+      "end": "The run of days off",
+      "days": "The run of days off",
+      "holiday_days": "Holiday days in it, weekend days in it, holiday days not on a weekend",
+      "weekend_days": "Holiday days in it, weekend days in it, holiday days not on a weekend",
+      "working_days_off": "Holiday days in it, weekend days in it, holiday days not on a weekend",
+      "first_weekday": "Weekdays of `start` and `end`",
+      "last_weekday": "Weekdays of `start` and `end`",
+      "holidays": "Holiday keys in the run, separated by `;`"
+    }
+  },
+  "hijri_calendar.csv": {
+    "description": "Gregorian dates of the Hijri holiday days on the Umm al-Qura and the tabular Islamic calendars.",
+    "columns": {
+      "hijri_year": "The Hijri day",
+      "hijri_month": "The Hijri day",
+      "hijri_day": "The Hijri day",
+      "hijri_date": "The Hijri day",
+      "key": "What it is for: `eid_al_fitr` is 1 Shawwal, `arafat_day` 9 Dhu al-Hijjah, `eid_al_adha` 10 Dhu al-Hijjah, and so on",
+      "umm_al_qura": "Its Gregorian date on the Umm al-Qura calendar",
+      "tabular": "Its Gregorian date on the tabular Islamic calendar"
+    }
+  },
+  "holiday_names.csv": {
+    "description": "The holiday keys with English and Arabic names.",
+    "columns": {
+      "holiday": "Key",
+      "name": "English and Arabic names",
+      "name_ar": "English and Arabic names",
+      "kind": "`fixed`, `lunar` or `one_off`",
+      "calendar_days": "The days by rule, in words"
+    }
+  },
+  "software.csv": {
+    "description": "Where open-source holiday libraries had the UAE wrong, and the fix sent to each.",
+    "columns": {
+      "project": "The open-source library",
+      "language": "The open-source library",
+      "what_went_wrong": "What its UAE calendar had",
+      "what_the_announcements_say": "What the official record says",
+      "fix_sent": "The change proposed to the project"
+    }
+  },
+  "library_check.csv": {
+    "description": "The announced days off against the Python holidays library, by year and sector.",
+    "columns": {
+      "library": "The library compared and its version",
+      "version": "The library compared and its version",
+      "year": "Calendar year and sector",
+      "sector": "Calendar year and sector",
+      "announced_days": "Days off in this table and in the library",
+      "library_days": "Days off in this table and in the library",
+      "same_days": "Days in both",
+      "only_announced": "Days in one and not the other",
+      "only_in_library": "Days in one and not the other",
+      "exact": "`yes` when the two sets are the same",
+      "only_announced_dates": "Those dates, separated by `;`",
+      "only_in_library_dates": "Those dates, separated by `;`"
+    }
+  },
+  "LICENSE.md": {
+    "description": "Licence: code MIT, tables, text and charts CC BY 4.0, and what the licence does not cover."
+  },
+  "METHOD.md": {
+    "description": "How the rows were collected, the calendar comparison, weekends, checks and limits."
+  },
+  "DATA-DICTIONARY.md": {
+    "description": "Every column of every table."
+  },
+  "SOURCES.md": {
+    "description": "The official sources and their terms."
+  },
+  "FACTS.md": {
+    "description": "Quotable facts written from the tables by a script."
+  },
+  "CHANGELOG.md": {
+    "description": "What changed between releases."
+  },
+  "CITATION.cff": {
+    "description": "How to cite the dataset."
+  }
+}

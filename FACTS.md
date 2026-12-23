@@ -14,6 +14,7 @@ Each line below is written by `tools/facts.py` from the tables in `data/`. Quote
 9. 41 of 136 private-sector holiday days in 2017 to 2026 fell on the weekend of the time (30%). Under the rule in force since 2025 such a day is not carried over.
 10. The longest unbroken break was 9 days, 5 times for the federal government (2018, 2019, 2022, 2024, 2026) and 1 for the private sector (2024).
 11. Commemoration Day was a day off for the last time in 2022. It is not on the Cabinet's list from 2023, and Isra and Mi'raj was a holiday for the last time in 2018.
+12. Set against the Python `holidays` library, version 0.111, the announced days are the same for 7 of 10 private-sector years and 4 of 10 federal years; over the ten years 12 federal days off are not in it and 7 of its days were not days off.
 
 "Calendar date" means the Umm al-Qura calendar as built into ICU, the calendar most software uses to place a Hijri day ahead of time.
 The UAE fixes its own Hijri months by moon sighting, so a one-day gap can be the moon; a gap of two or three days is a decision to move the day off.

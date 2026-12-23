@@ -1,0 +1,104 @@
+{
+  "name": "uae-holidays-announced",
+  "github": "taza-ae/uae-holidays-announced",
+  "doi": null,
+  "title": "UAE Public Holidays as Announced",
+  "subtitle": "Federal and private-sector days off since 2017, each with its official source",
+  "pretty_name": "UAE public holidays, as announced",
+  "licence": {
+    "hf": {
+      "license": "cc-by-4.0"
+    },
+    "kaggle": "CC-BY-4.0",
+    "kaggle_fallback": "other"
+  },
+  "files": [
+    "data/*.csv",
+    "LICENSE.md",
+    "METHOD.md",
+    "DATA-DICTIONARY.md",
+    "SOURCES.md",
+    "FACTS.md",
+    "CHANGELOG.md",
+    "CITATION.cff"
+  ],
+  "hf_images": [
+    "img/shift-light.svg",
+    "img/notice-light.svg"
+  ],
+  "cover": ".github/social-preview.jpg",
+  "hf_tags": [
+    "uae",
+    "dubai",
+    "public-holidays",
+    "calendar",
+    "hijri",
+    "working-days",
+    "open-data",
+    "tabular"
+  ],
+  "hf_size": "n<1K",
+  "hf_configs": [
+    {
+      "config_name": "days_off",
+      "data_files": "data/days_off.csv",
+      "default": true
+    },
+    {
+      "config_name": "announcements",
+      "data_files": "data/announcements.csv"
+    },
+    {
+      "config_name": "rules",
+      "data_files": "data/rules.csv"
+    },
+    {
+      "config_name": "holidays",
+      "data_files": "data/holidays.csv"
+    },
+    {
+      "config_name": "by_year",
+      "data_files": "data/by_year.csv"
+    },
+    {
+      "config_name": "public_vs_private",
+      "data_files": "data/public_vs_private.csv"
+    },
+    {
+      "config_name": "long_weekends",
+      "data_files": "data/long_weekends.csv"
+    },
+    {
+      "config_name": "hijri_calendar",
+      "data_files": "data/hijri_calendar.csv"
+    },
+    {
+      "config_name": "holiday_names",
+      "data_files": "data/holiday_names.csv"
+    },
+    {
+      "config_name": "software",
+      "data_files": "data/software.csv"
+    },
+    {
+      "config_name": "library_check",
+      "data_files": "data/library_check.csv"
+    }
+  ],
+  "kaggle_keywords": [
+    "holidays and cultural events",
+    "asia",
+    "business",
+    "government"
+  ],
+  "notebook_title": "UAE public holidays as announced: starter notebook",
+  "credit_line": "Source: Taza (https://taza.ae), uae-holidays-announced",
+  "notebook_tags": [
+    "holidays and cultural events",
+    "asia",
+    "beginner",
+    "pandas"
+  ],
+  "sources": "Official announcements of the UAE Cabinet, the Federal Authority for Government Human Resources and the Ministry of Human Resources and Emiratisation, as published by the Emirates News Agency (WAM) and on the bodies' own sites; each row links to its page. Compiled by Taza.",
+  "update_frequency": "monthly"
+}

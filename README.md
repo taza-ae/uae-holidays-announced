@@ -56,6 +56,8 @@ Of 21 one-day Hijri holidays in 2017 to 2026 (Islamic New Year, the Prophet's bi
 
 The federal government and the private sector had different days in 11 of 68 holidays; the difference always went to the public sector, 13 working days in all. 5 of those cases came after the two sectors were given equal holidays in 2019: Eid al-Fitr 2019, Eid al-Fitr 2022, Eid al-Fitr 2024, Arafat Day and Eid al-Adha 2026, National Day (Eid Al Etihad) 2026.
 
+Set against the Python `holidays` library, version 0.111, the announced days are the same for 7 of 10 private-sector years and 4 of 10 federal years; over the ten years 12 federal days off are not in it and 7 of its days were not days off. Year by year: [`data/library_check.csv`](data/library_check.csv).
+
 <!-- figures:end -->
 
 **[announcements.csv](data/announcements.csv)** · [days_off.csv](data/days_off.csv) · [Facts](FACTS.md) · [Method](METHOD.md) · [Data dictionary](DATA-DICTIONARY.md) · [Sources](SOURCES.md) · [How to cite](#how-to-cite) · **[Homes in Dubai on the map](https://taza.ae/)**
@@ -145,6 +147,7 @@ checks that they give the same answers for every year.
 | [`data/hijri_calendar.csv`](data/hijri_calendar.csv) | A Hijri holiday day and its Gregorian date on the Umm al-Qura and the tabular calendars |
 | [`data/holiday_names.csv`](data/holiday_names.csv) | The holiday keys, in English and Arabic |
 | [`data/software.csv`](data/software.csv) | Where holiday libraries had the UAE wrong, and the fix sent to each |
+| [`data/library_check.csv`](data/library_check.csv) | A year and a sector: the announced days against the Python `holidays` library |
 
 Columns are described in [`DATA-DICTIONARY.md`](DATA-DICTIONARY.md).
 
@@ -175,6 +178,7 @@ python3 tools/charts.py    # img/ and figures/
 python3 tools/facts.py     # FACTS.md and the figures in this README
 python3 -m unittest discover -s tests -v
 python3 tools/watch.py     # announcements that are not in the table yet
+python3 tools/check_library.py   # data/library_check.csv; needs `pip install holidays`
 ```
 
 Python 3.9 or newer, standard library only. Node is needed for the calendar file and the JavaScript tests.
@@ -184,6 +188,10 @@ Python 3.9 or newer, standard library only. Node is needed for the calendar file
 While building this we sent fixes to four open-source holiday libraries; [`data/software.csv`](data/software.csv)
 lists each one with the announcement that settles it. The pattern is always one of the four above: a rule that
 changed, a day that was moved, a day that only one sector got, a weekend that is no longer Friday and Saturday.
+
+[`data/library_check.csv`](data/library_check.csv) sets the announced days against the widely used Python `holidays`
+library, year by year. The recent years agree closely, which is the work of that project's contributors; the older
+years and the federal extras are where a table of announcements adds something.
 
 ## FAQ
 
