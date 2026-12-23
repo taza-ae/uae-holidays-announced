@@ -1,0 +1,11 @@
+holiday,name,name_ar,kind,calendar_days
+new_year,New Year's Day,رأس السنة الميلادية,fixed,1 January
+isra_miraj,Isra and Mi'raj,الإسراء والمعراج,lunar,27 Rajab (a holiday until 2018)
+eid_al_fitr,Eid al-Fitr,عيد الفطر,lunar,"29 Ramadan to 3 Shawwal until 2024; from 2025: 1 to 3 Shawwal, and 30 Ramadan when Ramadan has 30 days; private sector until 2018: 1 and 2 Shawwal"
+eid_al_adha,Arafat Day and Eid al-Adha,وقفة عرفة وعيد الأضحى,lunar,9 to 12 Dhu al-Hijjah; private sector until 2018: 9 to 11 Dhu al-Hijjah
+islamic_new_year,Islamic New Year,رأس السنة الهجرية,lunar,1 Muharram
+mawlid,Prophet's Birthday,المولد النبوي الشريف,lunar,12 Rabi' al-Awwal
+commemoration_day,Commemoration Day,يوم الشهيد,fixed,"30 November until 2018, 1 December from 2019 to 2022, not a day off from 2023"
+national_day,National Day (Eid Al Etihad),عيد الاتحاد,fixed,2 and 3 December; private sector until 2018: 2 December
+mourning,"Official mourning, work suspended",حداد رسمي,one_off,
+papal_mass,Papal Mass day,يوم القداس البابوي,one_off,
