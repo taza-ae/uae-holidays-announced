@@ -9,14 +9,18 @@
 Every date comes from an announcement listed with its source in data/announcements.csv of
 https://github.com/taza-ae/uae-holidays-announced . Nothing here is predicted: a year that has not been
 announced raises NotAnnounced instead of returning a guess. Standard library only.
+
+A year becomes known piece by piece. Its first holidays are returned as soon as they are announced, with
+"year_complete": False, and known_until() is the last date for which the functions answer.
 """
 import json
 import os
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 __all__ = ["holidays", "days_off", "is_holiday", "holiday_on", "weekend", "is_weekend", "is_working_day",
-           "long_weekends", "working_days_between", "next_holiday", "years", "NotAnnounced", "SECTORS"]
-__version__ = "1.0.0"
+           "long_weekends", "working_days_between", "next_holiday", "years", "year_complete",
+           "known_until", "NotAnnounced", "SECTORS"]
+__version__ = "1.1.0"
 
 SECTORS = ("public", "private")
 WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
@@ -25,6 +29,7 @@ with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data.json"),
     _DATA = json.load(_f)
 _WEEKEND_CHANGE = date.fromisoformat(_DATA["weekend_change"])
 _COMPLETE = set(_DATA["complete_years"])
+_KNOWN_UNTIL = date.fromisoformat(_DATA["known_until"])
 _OFF = {s: {} for s in SECTORS}
 for _h in _DATA["holidays"]:
     if _h["applies_to"] == "all":
@@ -35,10 +40,12 @@ for _h in _DATA["holidays"]:
 
 
 class NotAnnounced(LookupError):
-    """The year is outside what has been announced, so there is no answer to give."""
+    """The date or the year is outside what has been announced, so there is no answer to give."""
 
 
 def _date(value):
+    if isinstance(value, datetime):
+        return value.date()
     if isinstance(value, date):
         return value
     return date.fromisoformat(str(value)[:10])
@@ -50,10 +57,23 @@ def _sector(sector):
     return sector
 
 
-def _known(year):
-    if year not in _COMPLETE:
-        first, last = min(_COMPLETE), max(_COMPLETE)
-        raise NotAnnounced(f"{year}: the announced years are {first} to {last}")
+def _record():
+    first, last = min(_COMPLETE), max(_COMPLETE)
+    until = f"{_KNOWN_UNTIL.day} {_KNOWN_UNTIL:%B %Y}"
+    return (f"the record covers {first} to {last}" + (f" in full and {_KNOWN_UNTIL.year} up to {until}" if _KNOWN_UNTIL.year > last else "")
+            + ". Later holidays are added when they are announced, usually one to two weeks ahead")
+
+
+def _known_year(year):
+    year = int(year)
+    if year not in _COMPLETE and not any(h["year"] == year for h in _DATA["holidays"]):
+        raise NotAnnounced(f"{year} has not been announced: {_record()}")
+    return year
+
+
+def _known_day(day):
+    if day.year < min(_COMPLETE) or day > _KNOWN_UNTIL:
+        raise NotAnnounced(f"{day} is outside the announced dates: {_record()}")
 
 
 def years():
@@ -61,11 +81,25 @@ def years():
     return sorted(_COMPLETE)
 
 
+def year_complete(year):
+    """True when every holiday of the year has been announced, False when none or only some have."""
+    return int(year) in _COMPLETE
+
+
+def known_until():
+    """The last date for which the announcements settle whether it is a holiday or a working day."""
+    return _KNOWN_UNTIL
+
+
 def holidays(year, sector="private"):
     """The holidays of a year as announced: a list of dicts with holiday, name, name_ar, start, end, days,
-    announced_on and source, in date order. One-off closures are included; leave for a group of people is not."""
+    announced_on, source, source_type and year_complete, in date order. One-off closures are included; leave for a
+    group of people is not.
+
+    source_type is "official" or "press" (a newspaper's report of the announcement). year_complete is False while
+    the later holidays of that year are still to be announced, so the list is only its beginning."""
     _sector(sector)
-    _known(year)
+    year = _known_year(year)
     out = []
     for h in _DATA["holidays"]:
         if h["year"] == year and h["sector"] == sector and h["applies_to"] == "all":
@@ -73,14 +107,15 @@ def holidays(year, sector="private"):
             start, end = date.fromisoformat(h["start"]), date.fromisoformat(h["end"])
             out.append({"holiday": h["holiday"], "name": names["en"], "name_ar": names["ar"], "start": h["start"],
                         "end": h["end"], "days": (end - start).days + 1, "announced_on": h["announced_on"],
-                        "source": h["source"]})
+                        "source": h["source"], "source_type": h["source_type"], "year_complete": year in _COMPLETE})
     return sorted(out, key=lambda h: h["start"])
 
 
 def days_off(year, sector="private"):
-    """Every date of the calendar year that was a public holiday, as a sorted list of dates."""
+    """Every date of the calendar year that was a public holiday, as a sorted list of dates.
+    For a year with year_complete(year) False these are the days announced so far."""
     _sector(sector)
-    _known(year)
+    year = _known_year(year)
     return sorted(day for day in _OFF[sector] if day.year == year)
 
 
@@ -90,7 +125,7 @@ def holiday_on(day, sector="private"):
     _sector(sector)
     hit = _OFF[sector].get(day)
     if hit is None:
-        _known(day.year)
+        _known_day(day)
         return None
     return hit["holiday"]
 
@@ -127,7 +162,7 @@ def is_working_day(day, sector="private", emirate=None):
 
 
 def working_days_between(first, last, sector="private", emirate=None):
-    """Working days from first to last, both included."""
+    """Working days from first to last, both included. Raises NotAnnounced when the range runs past known_until()."""
     first, last = _date(first), _date(last)
     count = 0
     while first <= last:
@@ -140,7 +175,7 @@ def long_weekends(year, sector="private", at_least=3):
     """Runs of days off in a row (holidays and weekends together) that hold a holiday and begin in that year:
     a list of dicts with start, end, days and holidays."""
     _sector(sector)
-    _known(year)
+    year = _known_year(year)
     out, run = [], []
     day, last = date(year, 1, 1) - timedelta(10), date(year, 12, 31) + timedelta(10)
     while day <= last:
@@ -171,4 +206,4 @@ def next_holiday(day, sector="private"):
     h = min(later, key=lambda h: h["start"])
     names = _DATA["names"][h["holiday"]]
     return {"holiday": h["holiday"], "name": names["en"], "name_ar": names["ar"], "start": h["start"], "end": h["end"],
-            "announced_on": h["announced_on"], "source": h["source"]}
+            "announced_on": h["announced_on"], "source": h["source"], "source_type": h["source_type"]}

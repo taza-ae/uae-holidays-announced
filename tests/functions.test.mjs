@@ -38,6 +38,15 @@ test('working days and long weekends', () => {
   assert.equal(uae.nextHoliday('2099-01-01'), null);
 });
 
+test('across the turn of the year', () => {
+  assert.equal(uae.workingDaysBetween('2026-12-28', '2027-01-08'), 9);
+  const next = uae.holidays(2027);
+  assert.equal(next[0].start, '2027-01-01');
+  assert.equal(next[0].year_complete, uae.yearComplete(2027));
+  assert.equal(uae.yearComplete(2026), true);
+  assert.ok(uae.knownUntil() >= '2027-01-08');
+});
+
 test('no guessing outside the announced years', () => {
   assert.throws(() => uae.holidays(2031), uae.NotAnnounced);
   assert.throws(() => uae.isHoliday('2016-05-05'), uae.NotAnnounced);

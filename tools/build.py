@@ -34,6 +34,9 @@ WEEKEND_CHANGE = date(2022, 1, 1)          # rules.csv, 7 December 2021
 UNIFIED_FROM = 2019                        # rules.csv, 5 March 2019
 RESOLUTION_27_FROM = 2025                  # rules.csv, 1 April 2024
 LONG_WEEKEND = 3
+NOTICE = 14                                # days kept before the next holiday the law names: a day can be moved inside its week
+                                           # and the moon can shift it by one, so nothing nearer is taken as settled
+LAW_LIST = ("new_year", "eid_al_fitr", "eid_al_adha", "islamic_new_year", "mawlid", "national_day")   # rules.csv, 1 April 2024
 
 # key: English name, Arabic name, kind
 NAMES = {
@@ -216,6 +219,19 @@ def check(rows, rules):
         sys.exit("\n".join(errors))
 
 
+def known_until(rows, hijri):
+    """The last date for which the announcements settle whether it is a holiday.
+
+    When every holiday of the last year is announced, that is 31 December. When the next year has begun to be
+    announced, it is two weeks before the earliest holiday of the law's list that has no announcement yet."""
+    have = {(int(r["year"]), r["holiday"], r["sector"]) for r in rows if r["applies_to"] == "all"}
+    complete = max(y for y, h, _ in have if h == "national_day")
+    year, end = complete + 1, date(complete, 12, 31)
+    open_days = [c[0] for h in LAW_LIST for s in SECTORS if (year, h, s) not in have
+                 for c in [calendar_days(h, year, s, hijri)] if c]
+    return max(end, min(open_days) - timedelta(NOTICE)) if open_days else date(year, 12, 31)
+
+
 def build(out_dir=None, verbose=True):
     rows = read("announcements.csv")
     rules = read("rules.csv")
@@ -339,10 +355,11 @@ def build(out_dir=None, verbose=True):
     bundle = {
         "first_year": min(int(r["year"]) for r in rows), "last_year": max(int(r["year"]) for r in rows),
         "complete_years": sorted(complete),
+        "known_until": known_until(rows, hijri).isoformat(),
         "weekend_change": WEEKEND_CHANGE.isoformat(),
         "names": {k: {"en": v[0], "ar": v[1], "kind": v[2]} for k, v in NAMES.items()},
         "holidays": [{"year": h["year"], "holiday": h["holiday"], "sector": h["sector"], "start": h["start"], "end": h["end"],
-                      "announced_on": h["announced_on"], "applies_to": h["applies_to"], "source": h["source_url"]} for h in holidays],
+                      "announced_on": h["announced_on"], "applies_to": h["applies_to"], "source_type": h["source_type"], "source": h["source_url"]} for h in holidays],
     }
     text = json.dumps(bundle, ensure_ascii=False, indent=1) + "\n"
     if out_dir is None:

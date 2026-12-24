@@ -6,6 +6,8 @@
 //
 // Every date comes from an announcement listed with its source in data/announcements.csv.
 // Nothing is predicted: a year that has not been announced throws NotAnnounced. No dependencies.
+// A year becomes known piece by piece: its first holidays are returned as soon as they are announced, with
+// year_complete: false, and knownUntil() is the last date for which the functions answer.
 // Dates go in and come out as 'YYYY-MM-DD' strings; a Date is read by its UTC day.
 import DATA from './data.js';
 
@@ -13,11 +15,12 @@ export const SECTORS = ['public', 'private'];
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const DAY = 86400000;
 const COMPLETE = new Set(DATA.complete_years);
+const FIRST = Math.min(...COMPLETE), LAST = Math.max(...COMPLETE);
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 export class NotAnnounced extends Error {
-  constructor(year) {
-    const all = [...COMPLETE].sort();
-    super(`${year}: the announced years are ${all[0]} to ${all[all.length - 1]}`);
+  constructor(message) {
+    super(message);
     this.name = 'NotAnnounced';
   }
 }
@@ -36,8 +39,18 @@ function sectorOf(sector) {
   if (!SECTORS.includes(sector)) throw new RangeError("sector is 'public' (federal government) or 'private'");
   return sector;
 }
-function known(year) {
-  if (!COMPLETE.has(Number(year))) throw new NotAnnounced(year);
+function record() {
+  const [y, m, d] = DATA.known_until.split('-').map(Number);
+  return `the record covers ${FIRST} to ${LAST}` + (y > LAST ? ` in full and ${y} up to ${d} ${MONTHS[m - 1]} ${y}` : '')
+    + '. Later holidays are added when they are announced, usually one to two weeks ahead';
+}
+function knownYear(year) {
+  if (!COMPLETE.has(Number(year)) && !DATA.holidays.some(h => h.year === Number(year)))
+    throw new NotAnnounced(`${year} has not been announced: ${record()}`);
+}
+function knownDay(day) {
+  if (Number(day.slice(0, 4)) < FIRST || day > DATA.known_until)
+    throw new NotAnnounced(`${day} is outside the announced dates: ${record()}`);
 }
 
 const OFF = { public: new Map(), private: new Map() };
@@ -49,7 +62,7 @@ for (const h of DATA.holidays) {
 function shape(h) {
   const names = DATA.names[h.holiday];
   return { holiday: h.holiday, name: names.en, name_ar: names.ar, start: h.start, end: h.end,
-    days: Math.round((time(h.end) - time(h.start)) / DAY) + 1, announced_on: h.announced_on, source: h.source };
+    days: Math.round((time(h.end) - time(h.start)) / DAY) + 1, announced_on: h.announced_on, source: h.source, source_type: h.source_type };
 }
 
 /** The years for which every holiday has been announced. */
@@ -57,16 +70,29 @@ export function years() {
   return [...COMPLETE].sort();
 }
 
-/** The holidays of a year as announced, in date order. */
-export function holidays(year, sector = 'private') {
-  sectorOf(sector); known(year);
-  return DATA.holidays.filter(h => h.year === Number(year) && h.sector === sector && h.applies_to === 'all')
-    .map(shape).sort((a, b) => a.start.localeCompare(b.start));
+/** True when every holiday of the year has been announced, false when none or only some have. */
+export function yearComplete(year) {
+  return COMPLETE.has(Number(year));
 }
 
-/** Every date of the calendar year that was a public holiday. */
+/** The last date ('YYYY-MM-DD') for which the announcements settle whether it is a holiday or a working day. */
+export function knownUntil() {
+  return DATA.known_until;
+}
+
+/**
+ * The holidays of a year as announced, in date order. `source_type` is 'official' or 'press' (a newspaper's report
+ * of the announcement). `year_complete` is false while the later holidays of that year are still to be announced.
+ */
+export function holidays(year, sector = 'private') {
+  sectorOf(sector); knownYear(year);
+  return DATA.holidays.filter(h => h.year === Number(year) && h.sector === sector && h.applies_to === 'all')
+    .map(h => ({ ...shape(h), year_complete: yearComplete(year) })).sort((a, b) => a.start.localeCompare(b.start));
+}
+
+/** Every date of the calendar year that was a public holiday; for a year not complete yet, the days announced so far. */
 export function daysOff(year, sector = 'private') {
-  sectorOf(sector); known(year);
+  sectorOf(sector); knownYear(year);
   return [...OFF[sector].keys()].filter(day => day.startsWith(String(year) + '-')).sort();
 }
 
@@ -74,7 +100,7 @@ export function daysOff(year, sector = 'private') {
 export function holidayOn(day, sector = 'private') {
   day = iso(day); sectorOf(sector);
   const hit = OFF[sector].get(day);
-  if (!hit) { known(day.slice(0, 4)); return null; }
+  if (!hit) { knownDay(day); return null; }
   return hit.holiday;
 }
 
@@ -105,7 +131,7 @@ export function isWorkingDay(day, sector = 'private', emirate = '') {
   return !isWeekend(day, sector, emirate) && !isHoliday(day, sector);
 }
 
-/** Working days from first to last, both included. */
+/** Working days from first to last, both included. Throws NotAnnounced when the range runs past knownUntil(). */
 export function workingDaysBetween(first, last, sector = 'private', emirate = '') {
   let count = 0;
   for (let day = iso(first), end = iso(last); day <= end; day = plus(day, 1)) count += isWorkingDay(day, sector, emirate) ? 1 : 0;
@@ -114,7 +140,7 @@ export function workingDaysBetween(first, last, sector = 'private', emirate = ''
 
 /** Runs of days off in a row (holidays and weekends together) that hold a holiday and begin in that year. */
 export function longWeekends(year, sector = 'private', atLeast = 3) {
-  sectorOf(sector); known(year);
+  sectorOf(sector); knownYear(year);
   const out = [];
   let run = [];
   const last = plus(`${year}-12-31`, 10);
