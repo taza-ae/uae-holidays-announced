@@ -113,7 +113,7 @@ def page(language):
     twin = "Python twin: `pip install uae-holidays-announced`" if npm else "JavaScript twin: `npm install uae-holidays-announced`"
     parts = [full[:full.index("# UAE public holidays")].rstrip(), "",
              "# uae-holidays-announced: UAE public holidays and working days, in %s" % ("JavaScript" if npm else "Python"), "",
-             re.search(r"(?ms)^# UAE public holidays.*?\n\n(.*?)\n\n", full).group(1), "",
+             re.search(r"(?ms)^# UAE public holidays.*?\n\n(?:\[!\[DOI\][^\n]*\n\n)?(.*?)\n\n", full).group(1), "",
              "**[Repository](%s)** · [Table with sources](data/announcements.csv) · [Method](METHOD.md) · [Map of Dubai homes](https://taza.ae/)" % HOME, "",
              "```bash\n%s\n```" % install, "", needs + " " + twin + ", with the same answers.", "", USE[language], "",
              "## Where the dates come from", "", press, "", moved, "", "## How many days off", "", years, "",
