@@ -306,7 +306,7 @@ export default {
    "sector": "private",
    "start": "2018-08-20",
    "end": "2018-08-22",
-   "announced_on": "2018-08-18",
+   "announced_on": "2018-08-14",
    "applies_to": "all",
    "source_type": "press",
    "source": "https://www.thenationalnews.com/uae/eid-al-adha-2018-holiday-for-uae-s-private-sector-announced-1.759725"

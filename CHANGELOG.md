@@ -9,6 +9,8 @@
 - Every holiday returned says in `source_type` whether its source is `official` or `press`. The README names the seven
   rows that rest on a newspaper's report.
 - The federal holiday for the Prophet's birthday in 2026 now cites the circular itself, FAHR No. 11 of 2026.
+- Eid al-Adha 2018, private sector: announced on 14 August 2018, six days before the first day off. The table had
+  18 August, the date in the news page's markup; the ministry's own post is of the 14th.
 - Python: a `datetime` or a pandas `Timestamp` is read by its date. Before, `is_holiday` answered `False` for it on
   every holiday.
 - TypeScript types in the npm package, whose files now sit in `js/`; full pages on npm and PyPI.

@@ -2,7 +2,7 @@ year,sector,complete,holidays,days_off,on_weekend,working_days_off,long_weekends
 2017,public,yes,7,15,4,11,6,5,4,3,9
 2017,private,yes,7,10,3,7,5,4,4,3,7.5
 2018,public,yes,7,15,3,12,5,9,5,0,8
-2018,private,yes,7,11,3,8,4,4,5,2,3
+2018,private,yes,7,11,3,8,4,4,5,2,6
 2019,public,yes,7,17,5,12,3,9,4,3,5.5
 2019,private,yes,7,14,3,11,3,6,4,4,10
 2020,public,yes,7,15,4,11,5,5,4,3,9

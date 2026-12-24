@@ -1,4 +1,5 @@
 """The Python functions, and the JavaScript ones through Node when it is installed: the same questions, the same answers."""
+import csv
 import json
 import os
 import shutil
@@ -97,6 +98,13 @@ class Python(unittest.TestCase):
     def test_press_rows_are_marked(self):
         kinds = {h["holiday"]: h["source_type"] for h in uae.holidays(2026, "public")}
         self.assertEqual((kinds["mawlid"], kinds["islamic_new_year"]), ("official", "press"))
+
+    def test_eid_al_adha_2018_was_announced_on_the_14th(self):
+        """The news page's markup says 18 August; the ministry's post and the text ("on Tuesday") say the 14th."""
+        with open(os.path.join(ROOT, "data", "holidays.csv"), encoding="utf-8") as f:
+            row = next(r for r in csv.DictReader(f)
+                       if (r["year"], r["holiday"], r["sector"]) == ("2018", "eid_al_adha", "private"))
+        self.assertEqual((row["announced_on"], row["notice_days"]), ("2018-08-14", "6"))
 
     def test_days_off_match_the_table(self):
         import csv
