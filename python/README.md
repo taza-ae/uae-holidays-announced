@@ -3,6 +3,10 @@
 UAE public holidays as they were officially announced, for the federal government and the private sector. Every
 date comes from an announcement with its source; nothing is predicted.
 
+```
+pip install uae-holidays-announced
+```
+
 ```python
 import uae_holidays_announced as uae
 

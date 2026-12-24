@@ -1,6 +1,6 @@
 // UAE public holidays as they were officially announced, for the federal government and the private sector.
 //
-//   import { isHoliday, holidays } from './js/index.js';
+//   import { isHoliday, holidays } from 'uae-holidays-announced';
 //   isHoliday('2026-12-04', 'public')   // true
 //   isHoliday('2026-12-04', 'private')  // false
 //

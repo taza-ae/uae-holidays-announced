@@ -104,8 +104,7 @@ days = pd.read_csv(base + "days_off.csv", parse_dates=["date"])
 days[(days.sector == "private") & (days.date.dt.year == 2026)][["date", "weekday", "name"]]
 ```
 
-**From Python** (standard library only; copy [`python/uae_holidays_announced`](python/uae_holidays_announced) or
-install it from this repository):
+**From Python** (standard library only): `pip install uae-holidays-announced`
 
 ```python
 import uae_holidays_announced as uae
@@ -121,9 +120,10 @@ uae.holidays(2031)                                # raises NotAnnounced: nothing
 ```
 
 **From JavaScript** (an ES module with no dependencies, Node 18 or newer and browsers):
+`npm install uae-holidays-announced`
 
 ```js
-import { isHoliday, holidays, weekend, workingDaysBetween, longWeekends } from './js/index.js';
+import { isHoliday, holidays, weekend, workingDaysBetween, longWeekends } from 'uae-holidays-announced';
 
 isHoliday('2026-12-04', 'public');     // true
 isHoliday('2026-12-04', 'private');    // false
