@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://taza.ae/"><img src="https://raw.githubusercontent.com/taza-ae/uae-holidays-announced/main/img/cover.webp" alt="UAE public holidays as announced: the day off that was declared, next to the date on the calendar. Open data and functions by Taza, taza.ae." width="100%"></a>
+  <a href="https://taza.ae/?utm_source=pypi&utm_medium=referral&utm_campaign=uae-holidays-announced&utm_content=readme-cover"><img src="https://raw.githubusercontent.com/taza-ae/uae-holidays-announced/main/img/cover.webp" alt="UAE public holidays as announced: the day off that was declared, next to the date on the calendar. Open data and functions by Taza, taza.ae." width="100%"></a>
 </p>
 
 # uae-holidays-announced: UAE public holidays and working days, in Python
@@ -10,7 +10,7 @@ row with its source. Next to it: the date a calendar computed in advance gives f
 between the two can be measured. With functions for Python and JavaScript that count working days in the UAE and
 answer "is this a holiday?" from the announcements, never from a guess.
 
-**[Repository](https://github.com/taza-ae/uae-holidays-announced)** · [Table with sources](https://github.com/taza-ae/uae-holidays-announced/blob/main/data/announcements.csv) · [Method](https://github.com/taza-ae/uae-holidays-announced/blob/main/METHOD.md) · [Map of Dubai homes](https://taza.ae/)
+**[Repository](https://github.com/taza-ae/uae-holidays-announced)** · [Table with sources](https://github.com/taza-ae/uae-holidays-announced/blob/main/data/announcements.csv) · [Method](https://github.com/taza-ae/uae-holidays-announced/blob/main/METHOD.md) · [Map of Dubai homes](https://taza.ae/?utm_source=pypi&utm_medium=referral&utm_campaign=uae-holidays-announced&utm_content=readme)
 
 ```bash
 pip install uae-holidays-announced
@@ -118,7 +118,7 @@ depends on a date, read the source of the row: every row links to it and says wh
 **Is 28 February, the Day of Resilience, a day off?** It was named on 23 December 2026 as a day to be marked every
 year. The announcement does not speak of a day off, so it is not in the table.
 
-Moving home or coming for a viewing around these days? [Taza](https://taza.ae/) is a free map of Dubai homes with
+Moving home or coming for a viewing around these days? [Taza](https://taza.ae/?utm_source=pypi&utm_medium=referral&utm_campaign=uae-holidays-announced&utm_content=readme) is a free map of Dubai homes with
 prices and rents.
 
 ## More open data from Taza
@@ -131,7 +131,7 @@ prices and rents.
   tariffs as data, each with its source, with a calculator
 - [UAE validators](https://github.com/taza-ae/uae-validators): checks for Emirates ID, tax, IBAN, phone and plate
   numbers, each rule with its source, for JavaScript and Python
-- [All open data and tools from Taza](https://taza.ae/open-data/), also on [GitHub](https://github.com/taza-ae)
+- [All open data and tools from Taza](https://taza.ae/open-data/?utm_source=pypi&utm_medium=referral&utm_campaign=uae-holidays-announced&utm_content=readme), also on [GitHub](https://github.com/taza-ae)
 
 ## How to credit
 
@@ -151,4 +151,4 @@ No government body has reviewed or endorsed this table. It is information from p
 employment advice.
 
 About Taza: Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the
-city. [taza.ae](https://taza.ae/)
+city. [taza.ae](https://taza.ae/?utm_source=pypi&utm_medium=referral&utm_campaign=uae-holidays-announced&utm_content=readme)

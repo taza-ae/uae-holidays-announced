@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://taza.ae/"><img src="img/cover.webp" alt="UAE public holidays as announced: the day off that was declared, next to the date on the calendar. Open data and functions by Taza, taza.ae." width="100%"></a>
+  <a href="https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=uae-holidays-announced&utm_content=readme-cover"><img src="img/cover.webp" alt="UAE public holidays as announced: the day off that was declared, next to the date on the calendar. Open data and functions by Taza, taza.ae." width="100%"></a>
 </p>
 
 # UAE public holidays, as announced
@@ -65,7 +65,7 @@ Set against the Python `holidays` library, version 0.111, the announced days are
 
 <!-- figures:end -->
 
-**[announcements.csv](data/announcements.csv)** · [days_off.csv](data/days_off.csv) · [Facts](FACTS.md) · [Method](METHOD.md) · [Data dictionary](DATA-DICTIONARY.md) · [Sources](SOURCES.md) · [How to cite](#how-to-cite) · **[Homes in Dubai on the map](https://taza.ae/)**
+**[announcements.csv](data/announcements.csv)** · [days_off.csv](data/days_off.csv) · [Facts](FACTS.md) · [Method](METHOD.md) · [Data dictionary](DATA-DICTIONARY.md) · [Sources](SOURCES.md) · [How to cite](#how-to-cite) · **[Homes in Dubai on the map](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=uae-holidays-announced&utm_content=readme)**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/shift-dark.svg">
@@ -227,7 +227,7 @@ depends on a date, read the source of the row: every row links to it and says wh
 **Is 28 February, the Day of Resilience, a day off?** It was named on 23 December 2026 as a day to be marked every
 year. The announcement does not speak of a day off, so it is not in the table.
 
-Moving home or coming for a viewing around these days? [Taza](https://taza.ae/) is a free map of Dubai homes with
+Moving home or coming for a viewing around these days? [Taza](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=uae-holidays-announced&utm_content=readme) is a free map of Dubai homes with
 prices and rents.
 
 ## Also on
@@ -246,7 +246,7 @@ prices and rents.
   tariffs as data, each with its source, with a calculator
 - [UAE validators](https://github.com/taza-ae/uae-validators): checks for Emirates ID, tax, IBAN, phone and plate
   numbers, each rule with its source, for JavaScript and Python
-- [All open data and tools from Taza](https://taza.ae/open-data/), also on [GitHub](https://github.com/taza-ae)
+- [All open data and tools from Taza](https://taza.ae/open-data/?utm_source=github&utm_medium=referral&utm_campaign=uae-holidays-announced&utm_content=readme), also on [GitHub](https://github.com/taza-ae)
 
 ## How to cite
 
@@ -283,4 +283,4 @@ No government body has reviewed or endorsed this table. It is information from p
 employment advice.
 
 About Taza: Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the
-city. [taza.ae](https://taza.ae/)
+city. [taza.ae](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=uae-holidays-announced&utm_content=readme)

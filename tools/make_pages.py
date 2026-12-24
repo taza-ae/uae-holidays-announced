@@ -114,12 +114,13 @@ def page(language):
     parts = [full[:full.index("# UAE public holidays")].rstrip(), "",
              "# uae-holidays-announced: UAE public holidays and working days, in %s" % ("JavaScript" if npm else "Python"), "",
              re.search(r"(?ms)^# UAE public holidays.*?\n\n(?:\[!\[DOI\][^\n]*\n\n)?(.*?)\n\n", full).group(1), "",
-             "**[Repository](%s)** · [Table with sources](data/announcements.csv) · [Method](METHOD.md) · [Map of Dubai homes](https://taza.ae/)" % HOME, "",
+             "**[Repository](%s)** · [Table with sources](data/announcements.csv) · [Method](METHOD.md) · [Map of Dubai homes](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=uae-holidays-announced&utm_content=readme)" % HOME, "",
              "```bash\n%s\n```" % install, "", needs + " " + twin + ", with the same answers.", "", USE[language], "",
              "## Where the dates come from", "", press, "", moved, "", "## How many days off", "", years, "",
              section(full, "Read this before you use it"), section(full, "FAQ"), section(full, "More open data from Taza"),
              section(full, "How to credit"), section(full, "Licence")]
-    return absolute("\n".join(parts)).rstrip() + "\n"
+    return absolute("\n".join(parts)).replace(
+        "utm_source=github&", "utm_source=%s&" % ("npm" if npm else "pypi")).rstrip() + "\n"
 
 
 def problems():
