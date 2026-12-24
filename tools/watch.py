@@ -8,8 +8,10 @@ the row.
 
     python3 tools/watch.py                 print what is new
     python3 tools/watch.py --out new.md    also write the list as Markdown (used by the scheduled check)
+    python3 tools/watch.py --record        also add a line to CHECKED.md, once a month, when the sitemaps were read
 
-Prints `new: N`, or `unreachable` with a GitHub warning when the sitemap cannot be read. Standard library only.
+Prints `new: N`, or `unreachable` with a GitHub warning when the sitemap cannot be read. With --record it exits with 1
+when the sitemaps cannot be read and the last line of CHECKED.md is more than 45 days old. Standard library only.
 """
 import csv
 import os
@@ -21,7 +23,9 @@ from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITEMAP = "https://www.wam.ae/sitemap/news/en/{year}/{month}/english.xml"
-AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+AGENT = "uae-holidays-announced (+https://github.com/taza-ae/uae-holidays-announced)"
+LOG = "CHECKED.md"
+QUIET_DAYS = 45                              # after this long without a successful look the run fails, so that somebody is told
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "n": "http://www.google.com/schemas/sitemap-news/0.9"}
 WANTED = re.compile(r"\bholiday", re.I)
 WHO = re.compile(r"federal|private[- ]sector|public and private|public sector|ministries|\bFAHR\b|\bMoHRE\b|cabinet|\bUAE announces\b", re.I)
@@ -72,20 +76,50 @@ def fetch(year, month):
         return r.read()
 
 
+def last_look(text):
+    """The newest date in the log, or None."""
+    days = re.findall(r"^\| (\d{4}-\d{2}-\d{2}) \|", text, re.M)
+    return date.fromisoformat(max(days)) if days else None
+
+
+def record(today, items, new, path=None):
+    """Adds a line for the first successful look of a month. Returns True when it wrote one."""
+    path = path or os.path.join(ROOT, LOG)
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    last = last_look(text)
+    if last and (last.year, last.month) == (today.year, today.month):
+        return False
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text.rstrip("\n") + f"\n| {today} | {items} | {new} |\n")
+    return True
+
+
 def main(argv):
-    seen, found = known(), []
+    seen, found, read = known(), [], 0
     for year, month in months(date.today()):
         try:
             items = headlines(fetch(year, month))
+            if not items and date.today().day > 2:
+                raise ValueError("no headlines in it")
         except Exception as e:                       # the check must not fail the workflow when the site is down
             print("unreachable")
             print(f"::warning::The news sitemap for {year}-{month:02d} could not be read: {e}")
+            if "--record" in argv:
+                with open(os.path.join(ROOT, LOG), encoding="utf-8") as f:
+                    last = last_look(f.read())
+                if last and (date.today() - last).days > QUIET_DAYS:
+                    print(f"::error::No successful look since {last}.")
+                    return 1
             return 0
+        read += len(items)
         found += [i for i in items if relevant(i[1]) and slug(i[2]) not in seen]
     found = sorted(set(found))
     print(f"new: {len(found)}")
     for when, title, loc in found:
         print(when, title, loc)
+    if "--record" in argv and record(date.today(), read, len(found)):
+        print("recorded in", LOG)
     if "--out" in argv and found:
         lines = ["Headlines of the Emirates News Agency about a public holiday that are not yet a source in `data/announcements.csv`.",
                  "Read each announcement, add or correct the row, then run `python3 tools/build.py` and the tests.", ""]

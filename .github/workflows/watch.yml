@@ -1,7 +1,8 @@
 # Holiday dates in the UAE are announced a week or two ahead, so the table has to be watched.
 # Twice a week this job reads the news agency's sitemap and, when a holiday announcement is not yet a source in
 # data/announcements.csv, opens an issue with the headlines. A person reads the announcement and adds the row:
-# the job never changes the data.
+# the job never changes the data. The first successful look of a month adds a line to CHECKED.md, which also keeps the
+# schedule alive: GitHub switches it off after 60 days without a commit. If nothing could be read for 45 days, the run fails.
 name: Look for new holiday announcements
 
 on:
@@ -10,7 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   issues: write
 
 jobs:
@@ -23,8 +24,10 @@ jobs:
           python-version: "3.12"
       - name: Read the sitemap
         id: watch
+        shell: bash
         run: |
-          python3 tools/watch.py --out new.md | tee out.txt
+          set -o pipefail
+          python3 tools/watch.py --out new.md --record | tee out.txt
           echo "state=$(head -n 1 out.txt)" >> "$GITHUB_OUTPUT"
       - name: Open an issue, or add to the open one
         if: "${{ startsWith(steps.watch.outputs.state, 'new:') && steps.watch.outputs.state != 'new: 0' }}"
@@ -37,3 +40,11 @@ jobs:
           else
             gh issue create --title "New holiday announcement to add" --body-file new.md
           fi
+      - name: Keep the line of this month
+        run: |
+          git add CHECKED.md
+          git diff --cached --quiet && exit 0
+          git config user.name "Taza"
+          git config user.email "info@taza.ae"
+          git commit -m "Record this month's look for new announcements"
+          git push
