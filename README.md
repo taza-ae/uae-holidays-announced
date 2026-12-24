@@ -213,11 +213,15 @@ that depends on a date, read the announcement itself: every row links to it.
 
 ## More open data from Taza
 
-- [dubai-rent-and-salary](https://github.com/taza-ae/dubai-rent-and-salary): what a salary rents in Dubai
-- [dubai-school-fees](https://github.com/taza-ae/dubai-school-fees): what a year of private school costs in Dubai
-- [dubai-move-in-costs](https://github.com/taza-ae/dubai-move-in-costs): every dirham a tenant pays before the keys
-- [dubai-home-running-costs](https://github.com/taza-ae/dubai-home-running-costs): utilities, housing fee, road tolls, parking
-- The full library: [github.com/taza-ae](https://github.com/taza-ae)
+- [Dubai school fees](https://github.com/taza-ae/dubai-school-fees): what a year of private school costs by
+  curriculum, inspection rating and grade, from the regulator's open data
+- [Dubai rent cheques](https://github.com/taza-ae/dubai-rent-cheques): payment dates and amounts, with each amount
+  in English and Arabic words, for Python and JavaScript
+- [Dubai road tolls and parking](https://github.com/taza-ae/dubai-salik-parkin): Salik tolls and public parking
+  tariffs as data, each with its source, with a calculator
+- [UAE validators](https://github.com/taza-ae/uae-validators): checks for Emirates ID, tax, IBAN, phone and plate
+  numbers, each rule with its source, for JavaScript and Python
+- [All open data and tools from Taza](https://taza.ae/open-data/), also on [GitHub](https://github.com/taza-ae)
 
 ## How to cite
 
