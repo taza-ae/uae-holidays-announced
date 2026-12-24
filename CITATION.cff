@@ -12,6 +12,7 @@ version: "1.1.1"
 date-released: "2026-12-24"
 url: "https://github.com/taza-ae/uae-holidays-announced"
 repository-code: "https://github.com/taza-ae/uae-holidays-announced"
+doi: "10.5281/zenodo.25604635"
 license:
   - CC-BY-4.0
   - MIT

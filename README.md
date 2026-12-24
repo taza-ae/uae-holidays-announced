@@ -4,6 +4,8 @@
 
 # UAE public holidays, as announced
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25604635.svg)](https://doi.org/10.5281/zenodo.25604635)
+
 UAE public holidays from 2017 to today on the days that were actually given: Eid al-Fitr, Eid al-Adha, Islamic New
 Year, the Prophet's birthday, National Day and New Year, for the federal government and for the private sector, each
 row with its source. Next to it: the date a calendar computed in advance gives for the same holiday, so the gap
@@ -230,6 +232,7 @@ prices and rents.
 
 ## Also on
 
+[Zenodo](https://doi.org/10.5281/zenodo.25604635) ·
 [Hugging Face](https://huggingface.co/datasets/taza-ae/uae-holidays-announced) ·
 [Kaggle](https://www.kaggle.com/datasets/tazaae/uae-holidays-announced)
 
@@ -248,7 +251,7 @@ prices and rents.
 ## How to cite
 
 > Taza, "UAE public holidays, as announced: federal government and private sector, with sources", 2026,
-> https://github.com/taza-ae/uae-holidays-announced.
+> https://github.com/taza-ae/uae-holidays-announced, https://doi.org/10.5281/zenodo.25604635.
 
 ```bibtex
 @misc{taza_uae_holidays_announced,
@@ -256,6 +259,7 @@ prices and rents.
   title        = {UAE public holidays, as announced: federal government and private sector, with sources},
   year         = {2026},
   howpublished = {\url{https://github.com/taza-ae/uae-holidays-announced}}
+  doi          = {10.5281/zenodo.25604635},
 }
 ```
 

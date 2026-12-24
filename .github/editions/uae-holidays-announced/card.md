@@ -1,5 +1,7 @@
 <!--hf-->
 <p align="center"><a href="https://taza.ae/"><img src="img/cover.webp" alt="UAE public holidays as announced: the day off that was declared, next to the date on the calendar. Open data by Taza, taza.ae." width="100%"></a></p>
+
+[![DOI](https://zenodo.org/badge/DOI/{{DOI}}.svg)](https://doi.org/{{DOI}})
 <!--/hf-->
 
 # UAE public holidays, as announced
@@ -10,6 +12,7 @@ calendar computed in advance gives for the same holiday. Made by [Taza](https://
 makes a free map of Dubai homes and publishes open data and tools about the city.
 
 **[Map of Dubai homes](https://taza.ae/)** · [GitHub]({{GITHUB_URL}}) ·
+[DOI {{DOI}}](https://doi.org/{{DOI}}) ·
 <!--hf-->[Kaggle edition](https://www.kaggle.com/datasets/{{KAGGLE_ID}}/uae-holidays-announced)<!--/hf--><!--kaggle-->[Hugging Face edition](https://huggingface.co/datasets/{{HF_ID}}/uae-holidays-announced)<!--/kaggle-->
 
 ## This edition
@@ -45,3 +48,17 @@ Columns: `DATA-DICTIONARY.md`. Method and limits: `METHOD.md`. Sources and terms
 
 Source: Taza (https://taza.ae), uae-holidays-announced. Tables CC BY 4.0. The dates are facts; each row links to its
 source and says whether that page is official or a press report. Not an official calendar.
+
+To cite: Taza, "UAE public holidays, as announced: federal government and private sector, with sources",
+{{GITHUB_URL}}, doi:{{DOI}}.
+
+```bibtex
+@misc{taza_uae_holidays_announced,
+  author       = {{Taza}},
+  title        = {UAE public holidays, as announced: federal government and private sector, with sources},
+  year         = {2026},
+  howpublished = {\url{https://github.com/taza-ae/uae-holidays-announced}},
+  doi          = {{{DOI}}},
+  note         = {Source: Taza (https://taza.ae), uae-holidays-announced}
+}
+```
