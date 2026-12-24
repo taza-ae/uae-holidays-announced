@@ -211,6 +211,11 @@ day on Friday. Sharjah's government has Friday to Sunday.
 **Is this an official calendar?** No. It is a record of official announcements, compiled by Taza. For a decision
 that depends on a date, read the announcement itself: every row links to it.
 
+## Also on
+
+[Hugging Face](https://huggingface.co/datasets/taza-ae/uae-holidays-announced) ·
+[Kaggle](https://www.kaggle.com/datasets/tazaae/uae-holidays-announced)
+
 ## More open data from Taza
 
 - [Dubai school fees](https://github.com/taza-ae/dubai-school-fees): what a year of private school costs by
