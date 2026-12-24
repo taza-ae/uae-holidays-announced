@@ -17,7 +17,7 @@ Dates are `YYYY-MM-DD`. `sector` is `public` (federal government) or `private`. 
 | `applies_to` | `all`, or the group the leave was for |
 | `announced_on` | Date of the announcement, or of the cited page where the circular's own date is not given |
 | `issuer` | Body that announced it: FAHR, MoHRE, UAE Cabinet and others |
-| `source_type` | `official` or `press` |
+| `source_type` | `official`: a page of the state news agency or of a government body. `press`: a newspaper's report of the announcement |
 | `source_url`, `source_title` | The page the row rests on |
 | `quote` | One sentence from that page that states the dates |
 | `confidence` | `high`: the page states the dates of the row. `medium`: part of the row is worked out |

@@ -87,6 +87,14 @@ give the day next to the weekend. The note of the row says which, where the anno
   years when a Cabinet list fixed a date long ahead, the source cited can be that list, which makes the notice long;
   the facts and the chart about notice therefore use Hijri holidays and National Day only.
 
+## A year that is not complete yet
+
+A year is complete when its National Day has been announced. Before that, the functions return the holidays announced
+so far and say that the year is not complete. They answer for single dates up to `known_until`, written by
+`tools/build.py`: two weeks before the earliest holiday on the list of Cabinet Resolution No. 27 of 2024 that has no
+announcement yet, by the Umm al-Qura calendar. Two weeks, because a holiday can be moved inside its week and the moon
+can shift it by a day.
+
 ## Checks
 
 - The build stops when a hand-kept row lacks a source, a quote or a date, or when its dates contradict each other.
@@ -99,7 +107,9 @@ give the day next to the weekend. The note of the row says which, where the anno
 
 - The record starts in 2017. Earlier announcements are less complete on the official sites.
 - Emirate governments, schools, banks and free zones are not covered.
-- For eight rows the circular is cited through a press report.
+- For seven rows the announcement is cited through a press report; FACTS.md names them.
+- The Day of Resilience, 28 February, was named on 23 December 2026. The announcement does not speak of a day off, so
+  there is no row; if one is declared, it is added like any other.
 - Quotes are in English as published, one in Arabic where the agency carried the item in Arabic only.
 - The calendar comparison uses one implementation of Umm al-Qura (ICU). Printed calendars can differ from it by a day
   in some months.

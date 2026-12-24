@@ -3,7 +3,7 @@
   "github": "taza-ae/uae-holidays-announced",
   "doi": null,
   "title": "UAE Public Holidays as Announced",
-  "subtitle": "Federal and private-sector days off since 2017, each with its official source",
+  "subtitle": "Federal and private-sector days off since 2017, each with its source",
   "pretty_name": "UAE public holidays, as announced",
   "licence": {
     "hf": {
@@ -99,6 +99,6 @@
     "beginner",
     "pandas"
   ],
-  "sources": "Official announcements of the UAE Cabinet, the Federal Authority for Government Human Resources and the Ministry of Human Resources and Emiratisation, as published by the Emirates News Agency (WAM) and on the bodies' own sites; each row links to its page. Compiled by Taza.",
+  "sources": "Announcements of the UAE Cabinet, the Federal Authority for Government Human Resources and the Ministry of Human Resources and Emiratisation, as published by the Emirates News Agency (WAM) and on the bodies' own sites, and for seven rows as reported by newspapers; each row links to its page and says which. Compiled by Taza.",
   "update_frequency": "monthly"
 }

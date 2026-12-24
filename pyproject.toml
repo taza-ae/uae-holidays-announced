@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "uae-holidays-announced"
-version = "1.0.0"
-description = "UAE public holidays as officially announced, for the federal government and the private sector, each date with its source"
+version = "1.1.0"
+description = "UAE public holidays and working days as announced, for the federal government and the private sector, each date with its source"
 readme = "python/README.md"
 requires-python = ">=3.8"
 license = { text = "MIT" }
@@ -19,8 +19,9 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://taza.ae"
+Homepage = "https://taza.ae/"
 Repository = "https://github.com/taza-ae/uae-holidays-announced"
+Changelog = "https://github.com/taza-ae/uae-holidays-announced/blob/main/CHANGELOG.md"
 Sources = "https://github.com/taza-ae/uae-holidays-announced/blob/main/data/announcements.csv"
 
 [tool.setuptools.packages.find]

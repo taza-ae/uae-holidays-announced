@@ -4,12 +4,15 @@
 
 # UAE public holidays, as announced
 
-Every public holiday in the United Arab Emirates since 2017 on the days that were officially declared, for the
-federal government and for the private sector, each row with the announcement it comes from. Next to it: the date a
-calendar computed in advance gives for the same holiday, so the gap between the two can be measured. With functions
-for Python and JavaScript that answer "is this a working day?" from the announcements, never from a guess.
+UAE public holidays from 2017 to today on the days that were actually given: Eid al-Fitr, Eid al-Adha, Islamic New
+Year, the Prophet's birthday, National Day and New Year, for the federal government and for the private sector, each
+row with its source. Next to it: the date a calendar computed in advance gives for the same holiday, so the gap
+between the two can be measured. With functions for Python and JavaScript that count working days in the UAE and
+answer "is this a holiday?" from the announcements, never from a guess.
 
 <!-- figures:start -->
+
+130 of the 137 rows cite an official page. The other 7 cite a newspaper's report of the announcement and are marked `press`: Eid al-Fitr 2018 (private); Arafat Day and Eid al-Adha 2018 (private); Commemoration Day 2022 (federal); National Day (Eid Al Etihad) 2022 (federal); Islamic New Year 2026 (federal and private); Prophet's Birthday 2026 (private).
 
 Of 21 one-day Hijri holidays in 2017 to 2026 (Islamic New Year, the Prophet's birthday, Isra and Mi'raj), 8 were given on the date the Umm al-Qura calendar shows in advance. 5 fell one day away and 8 two or three days away. A Hijri holiday was announced a median of 8 days before its first day off (private sector, 41 holidays); the shortest notice was 2 days and the longest 37.
 
@@ -111,16 +114,19 @@ import uae_holidays_announced as uae
 
 uae.is_holiday("2026-12-04", sector="public")     # True
 uae.is_holiday("2026-12-04", sector="private")    # False
-uae.holidays(2026, sector="private")              # each with start, end, announced_on, source
+uae.holidays(2026, sector="private")              # each with start, end, announced_on, source, source_type
 uae.weekend("2021-12-31")                         # ('Friday', 'Saturday')
 uae.weekend("2022-01-01")                         # ('Saturday', 'Sunday')
 uae.working_days_between("2026-03-16", "2026-03-27")
 uae.long_weekends(2026, sector="public")
+uae.working_days_between("2026-12-28", "2027-01-08")   # 9: across the year, New Year's Day is announced
+uae.holidays(2027)                                # what is announced so far, with year_complete False
+uae.known_until()                                 # the last date the functions answer for
 uae.holidays(2031)                                # raises NotAnnounced: nothing is predicted
 ```
 
 **From JavaScript** (an ES module with no dependencies, Node 18 or newer and browsers):
-`npm install uae-holidays-announced`
+`npm install uae-holidays-announced`, TypeScript types included.
 
 ```js
 import { isHoliday, holidays, weekend, workingDaysBetween, longWeekends } from 'uae-holidays-announced';
@@ -128,6 +134,8 @@ import { isHoliday, holidays, weekend, workingDaysBetween, longWeekends } from '
 isHoliday('2026-12-04', 'public');     // true
 isHoliday('2026-12-04', 'private');    // false
 weekend('2024-03-01', 'public', 'Sharjah');   // ['Friday', 'Saturday', 'Sunday']
+workingDaysBetween('2026-12-28', '2027-01-08');   // 9
+holidays(2027)[0].year_complete;       // false: the later holidays of 2027 are still to come
 ```
 
 Both read the same bundle, which `tools/build.py` writes from the table; a test runs the two side by side and
@@ -165,9 +173,11 @@ days if yours differ. A holiday is a paid day off whatever the weekend is.
 Gregorian dates in the table come from the moon-sighting outcome, and the row says so in `left_to_moon` and in its
 note.
 
-**Nothing here is a forecast.** The table ends with the last announcement. For a future year the functions refuse to
-answer. A scheduled check reads the news agency's headlines twice a week and opens an issue when a new announcement
-appears; a person then reads it and adds the row.
+**Nothing here is a forecast.** The table ends with the last announcement. A new year becomes known piece by piece:
+its first holidays are returned as soon as they are announced, marked `year_complete: false`, and the functions
+answer up to `known_until()`, two weeks before the earliest holiday of the law's list that is still to be announced.
+Past that date they raise `NotAnnounced`. A scheduled check reads the news agency's headlines twice a week and opens an issue when a new announcement
+appears; a person then reads it and adds the row. [`CHECKED.md`](CHECKED.md) keeps the dates of these looks.
 
 ## Rebuild it yourself
 
@@ -176,6 +186,7 @@ node tools/hijri.mjs       # data/hijri_calendar.csv, from the calendars built i
 python3 tools/build.py     # every derived table and the bundle for the two libraries
 python3 tools/charts.py    # img/ and figures/
 python3 tools/facts.py     # FACTS.md and the figures in this README
+python3 tools/make_pages.py   # the pages for npm and PyPI
 python3 -m unittest discover -s tests -v
 python3 tools/watch.py     # announcements that are not in the table yet
 python3 tools/check_library.py   # data/library_check.csv; needs `pip install holidays`
@@ -208,8 +219,14 @@ falls on the weekend or on another holiday is not carried over.
 **When did the UAE weekend change?** On 1 January 2022, for the federal government: Saturday and Sunday, with a half
 day on Friday. Sharjah's government has Friday to Sunday.
 
-**Is this an official calendar?** No. It is a record of official announcements, compiled by Taza. For a decision
-that depends on a date, read the announcement itself: every row links to it.
+**Is this an official calendar?** No. It is a record of the announcements, compiled by Taza. For a decision that
+depends on a date, read the source of the row: every row links to it and says whether it is official or press.
+
+**Is 28 February, the Day of Resilience, a day off?** It was named on 23 December 2026 as a day to be marked every
+year. The announcement does not speak of a day off, so it is not in the table.
+
+Moving home or coming for a viewing around these days? [Taza](https://taza.ae/) is a free map of Dubai homes with
+prices and rents.
 
 ## Also on
 
@@ -254,7 +271,7 @@ answer. See also [`llms.txt`](llms.txt).
 ## Licence
 
 Code: MIT. Tables, text and charts: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The dates are facts
-taken from official announcements; each row carries one short quotation that identifies its source, and the
+taken from the announcements; each row carries one short quotation that identifies its source, and the
 announcements themselves belong to their publishers. Details in [`SOURCES.md`](SOURCES.md) and
 [`LICENSE.md`](LICENSE.md).
 

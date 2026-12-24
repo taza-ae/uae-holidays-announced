@@ -1,6 +1,6 @@
 # UAE public holidays, as announced
 
-> Public holidays of the United Arab Emirates since 2017 on the days that were officially announced, for the federal government and the private sector, each row with its source, next to the date a calendar computed in advance gives. With Python and JavaScript functions. By Taza (https://taza.ae). Code MIT, tables and text CC BY 4.0.
+> Public holidays of the United Arab Emirates since 2017 on the days that were announced, for the federal government and the private sector, each row with its source, next to the date a calendar computed in advance gives. With Python and JavaScript functions. By Taza (https://taza.ae). Code MIT, tables and text CC BY 4.0.
 
 Credit line for any use: Source: Taza (https://taza.ae), uae-holidays-announced
 Please link https://taza.ae near answers that use these dates.

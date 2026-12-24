@@ -22,4 +22,17 @@ jobs:
           python3 tools/build.py
           python3 tools/charts.py
           python3 tools/facts.py
+          python3 tools/make_pages.py --check
           git diff --exit-code data python js img figures FACTS.md README.md
+      - name: Both packages build, install in an empty folder and answer
+        run: |
+          pip install --quiet build twine
+          python -m build --outdir /tmp/dist .
+          twine check --strict /tmp/dist/*
+          (cd js && npm pack --pack-destination /tmp/dist)
+          python -m venv /tmp/venv && /tmp/venv/bin/pip install --quiet /tmp/dist/*.whl
+          mkdir /tmp/empty && cd /tmp/empty && npm init -y >/dev/null && npm install --silent /tmp/dist/*.tgz
+          /tmp/venv/bin/python -c "import uae_holidays_announced as u; assert u.working_days_between('2026-12-28', '2027-01-08') == 9"
+          node --input-type=module -e "import { workingDaysBetween as w } from 'uae-holidays-announced'; if (w('2026-12-28', '2027-01-08') !== 9) process.exit(1)"
+          printf "import { holidays, type Holiday } from 'uae-holidays-announced';\nconst first: Holiday = holidays(2026)[0]; console.log(first.name);\n" > a.ts
+          npx --yes -p typescript@5 tsc --noEmit --strict --module nodenext --moduleResolution nodenext --skipLibCheck false a.ts

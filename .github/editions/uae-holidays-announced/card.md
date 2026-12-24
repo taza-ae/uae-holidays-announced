@@ -43,5 +43,5 @@ Columns: `DATA-DICTIONARY.md`. Method and limits: `METHOD.md`. Sources and terms
 
 ## Credit
 
-Source: Taza (https://taza.ae), uae-holidays-announced. Tables CC BY 4.0. The dates are facts from official
-announcements; each row links to its source. Not an official calendar.
+Source: Taza (https://taza.ae), uae-holidays-announced. Tables CC BY 4.0. The dates are facts; each row links to its
+source and says whether that page is official or a press report. Not an official calendar.

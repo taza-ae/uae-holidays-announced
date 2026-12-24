@@ -15,7 +15,7 @@ statement the row rests on. No article is reproduced. Every row links to its pag
 | Federal Authority for Government Human Resources (FAHR) | Circulars and news for ministries and federal entities | https://www.fahr.gov.ae/ |
 | UAE Legislation | Cabinet Resolution No. 27 of 2024 Concerning the Public Holidays in the State, in the official English translation | https://uaelegislation.gov.ae/en/legislations/2595 |
 | u.ae, the UAE Government portal | The current list of public holidays for both sectors | https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays |
-| The National, Gulf Today, Khaleej Times | Press reports of a circular, used for eight rows marked `press` | linked in each row |
+| The National, Gulf Today, Khaleej Times | Press reports of a circular, used for seven rows marked `press` | linked in each row |
 | ICU (Unicode) calendar data, through Node's `Intl` | The Umm al-Qura and tabular Islamic calendars used for the dates computed in advance. Unicode licence | https://icu.unicode.org/ |
 
 ## Terms

@@ -8,6 +8,8 @@ import os
 from collections import Counter
 from datetime import date
 
+import build
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 START, END = "<!-- figures:start -->", "<!-- figures:end -->"
 ONE_DAY = ("isra_miraj", "islamic_new_year", "mawlid")
@@ -59,6 +61,13 @@ def facts():
     out["coverage"] = (f"The table holds {len(ann)} announced holidays for {first} to {last} and the first of {int(last) + 1}, "
                        f"one row for each holiday, year and sector. {official} rest on an official page "
                        f"(the state news agency, the sites of the two bodies that issue the circulars, the legislation portal) and {len(ann) - official} on a press report of the announcement.")
+
+    press = [r for r in ann if r["source_type"] == "press"]
+    named = {}
+    for r in press:
+        named.setdefault((r["year"], build.NAMES[r["holiday"]][0]), []).append("federal" if r["sector"] == "public" else "private")
+    out["press"] = (f"{official} of the {len(ann)} rows cite an official page. The other {len(press)} cite a newspaper's report of the announcement and are marked `press`: "
+                    + "; ".join(f"{name} {year} ({' and '.join(who)})" for (year, name), who in named.items()) + ".")
 
     one = [h for h in private if h["holiday"] in ONE_DAY]
     shift = Counter(int(h["shift_days"]) for h in one)
@@ -133,7 +142,7 @@ def facts_md(f):
 
 
 def readme_block(f, x):
-    o = [START, "", f["one_day"] + " " + f["notice"], "",
+    o = [START, "", f["press"], "", f["one_day"] + " " + f["notice"], "",
          "**One-day Hijri holidays: the calendar date and the day off**", "",
          "| Year | Holiday | Calendar date | Day off announced | Gap |", "|---|---|---|---|---|"]
     for h in x["one"]:
