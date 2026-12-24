@@ -20,7 +20,7 @@ from datetime import date, datetime, timedelta
 __all__ = ["holidays", "days_off", "is_holiday", "holiday_on", "weekend", "is_weekend", "is_working_day",
            "long_weekends", "working_days_between", "next_holiday", "years", "year_complete",
            "known_until", "NotAnnounced", "SECTORS"]
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 
 SECTORS = ("public", "private")
 WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")

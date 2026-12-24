@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "uae-holidays-announced"
-version = "1.1.0"
+version = "1.1.1"
 description = "UAE public holidays and working days as announced, for the federal government and the private sector, each date with its source"
 readme = "python/README.md"
 requires-python = ">=3.8"

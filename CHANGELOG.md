@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+No change to the data, the tables or the code: the release that is archived on Zenodo, so that this work can be cited
+by DOI.
+
 ## 1.1.0
 
 - The functions work across the turn of the year. New Year 2027 was announced and in the table, yet `holidays(2027)` and
