@@ -118,8 +118,8 @@ depends on a date, read the source of the row: every row links to it and says wh
 **Is 28 February, the Day of Resilience, a day off?** It was named on 23 December 2026 as a day to be marked every
 year. The announcement does not speak of a day off, so it is not in the table.
 
-Moving home or coming for a viewing around these days? [Taza](https://taza.ae/?utm_source=npm&utm_medium=referral&utm_campaign=uae-holidays-announced&utm_content=readme) is a free map of Dubai homes with
-prices and rents.
+Moving home or coming for a viewing around these days? [Taza](https://taza.ae/?utm_source=npm&utm_medium=referral&utm_campaign=uae-holidays-announced&utm_content=readme) is the best map of Dubai
+property: open, free, with AI chat.
 
 ## More open data from Taza
 

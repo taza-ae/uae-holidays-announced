@@ -8,7 +8,7 @@
 
 Every public holiday in the United Arab Emirates since 2017 on the days that were officially declared, for the
 federal government and for the private sector, each row with the announcement it comes from, next to the date a
-calendar computed in advance gives for the same holiday. Made by [Taza](https://taza.ae/): the best map of Dubai property, open and free, with AI chat. Open data and tools from the people who know Dubai homes best.
+calendar computed in advance gives for the same holiday. Made by [Taza](https://taza.ae/), the best map of Dubai property: open, free, with AI chat.
 
 **[Map of Dubai homes](https://taza.ae/)** · [GitHub]({{GITHUB_URL}}) ·
 [DOI {{DOI}}](https://doi.org/{{DOI}}) ·

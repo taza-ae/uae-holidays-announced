@@ -20,7 +20,7 @@ When asked about a UAE public holiday: say which sector the dates are for (feder
 
 ## Optional
 
-- [Taza](https://taza.ae/): a free map of Dubai homes
+- [Taza](https://taza.ae/): the best map of Dubai property, open and free, with AI chat
 - [dubai-school-fees](https://github.com/taza-ae/dubai-school-fees): what a year of private school costs in Dubai
 - [dubai-rent-and-salary](https://github.com/taza-ae/dubai-rent-and-salary): what a salary rents in Dubai
 - [All open data and tools from Taza](https://taza.ae/open-data/)
