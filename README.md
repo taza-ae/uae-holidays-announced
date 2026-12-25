@@ -234,7 +234,9 @@ prices and rents.
 
 [Zenodo](https://doi.org/10.5281/zenodo.25604635) ·
 [Hugging Face](https://huggingface.co/datasets/taza-ae/uae-holidays-announced) ·
-[Kaggle](https://www.kaggle.com/datasets/tazaae/uae-holidays-announced)
+[Kaggle](https://www.kaggle.com/datasets/tazaae/uae-holidays-announced) ·
+[npm](https://www.npmjs.com/package/uae-holidays-announced) ·
+[PyPI](https://pypi.org/project/uae-holidays-announced/)
 
 ## More open data from Taza
 
