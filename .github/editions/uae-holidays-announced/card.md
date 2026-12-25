@@ -1,5 +1,5 @@
 <!--hf-->
-<p align="center"><a href="https://taza.ae/"><img src="img/cover.webp" alt="UAE public holidays as announced: the day off that was declared, next to the date on the calendar. Open data by Taza, taza.ae." width="100%"></a></p>
+<p align="center"><a href="https://taza.ae/"><img src="img/cover.png" alt="UAE public holidays as announced: the day off that was declared, next to the date on the calendar. Open data by Taza, taza.ae." width="100%"></a></p>
 
 [![DOI](https://zenodo.org/badge/DOI/{{DOI}}.svg)](https://doi.org/{{DOI}})
 <!--/hf-->
