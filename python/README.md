@@ -149,6 +149,3 @@ announcements themselves belong to their publishers. Details in [`SOURCES.md`](h
 
 No government body has reviewed or endorsed this table. It is information from public announcements, not legal or
 employment advice.
-
-About Taza: Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the
-city. [taza.ae](https://taza.ae/?utm_source=pypi&utm_medium=referral&utm_campaign=uae-holidays-announced&utm_content=readme)

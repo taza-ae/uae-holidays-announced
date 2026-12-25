@@ -238,6 +238,12 @@ prices and rents.
 [npm](https://www.npmjs.com/package/uae-holidays-announced) ·
 [PyPI](https://pypi.org/project/uae-holidays-announced/)
 
+## About Taza
+
+Taza built the best map of Dubai property in the world: open, free, with an AI chat, on every sale and lease registered in Dubai. **[Open the map](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=uae-holidays-announced&utm_content=about)**
+
+Nobody knows Dubai property better. We find the right home, buy it with you, handle payment, mortgage and visas, then furnish, let and manage it. Thousands of clients since 2019. **[What we do for you](https://taza.ae/about/?utm_source=github&utm_medium=referral&utm_campaign=uae-holidays-announced&utm_content=about)**
+
 ## More open data from Taza
 
 - [Dubai school fees](https://github.com/taza-ae/dubai-school-fees): what a year of private school costs by
@@ -283,6 +289,3 @@ announcements themselves belong to their publishers. Details in [`SOURCES.md`](S
 
 No government body has reviewed or endorsed this table. It is information from public announcements, not legal or
 employment advice.
-
-About Taza: Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the
-city. [taza.ae](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=uae-holidays-announced&utm_content=readme)

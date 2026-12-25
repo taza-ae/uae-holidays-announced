@@ -8,8 +8,7 @@
 
 Every public holiday in the United Arab Emirates since 2017 on the days that were officially declared, for the
 federal government and for the private sector, each row with the announcement it comes from, next to the date a
-calendar computed in advance gives for the same holiday. Made by [Taza](https://taza.ae/), a Dubai company that
-makes a free map of Dubai homes and publishes open data and tools about the city.
+calendar computed in advance gives for the same holiday. Made by [Taza](https://taza.ae/): the best map of Dubai property, open and free, with AI chat. Open data and tools from the people who know Dubai homes best.
 
 **[Map of Dubai homes](https://taza.ae/)** · [GitHub]({{GITHUB_URL}}) ·
 [DOI {{DOI}}](https://doi.org/{{DOI}}) ·
@@ -43,6 +42,12 @@ cannot be worked out from a calendar. Nothing here is a forecast: the table ends
 
 Columns: `DATA-DICTIONARY.md`. Method and limits: `METHOD.md`. Sources and terms: `SOURCES.md`. Quotable facts:
 `FACTS.md`. Functions for Python and JavaScript are in the GitHub repository.
+
+## About Taza
+
+Taza built the best map of Dubai property in the world: open, free, with an AI chat, on every sale and lease registered in Dubai. **[Open the map](https://taza.ae/)**
+
+Nobody knows Dubai property better. We find the right home, buy it with you, handle payment, mortgage and visas, then furnish, let and manage it. Thousands of clients since 2019. **[What we do for you](https://taza.ae/about/)**
 
 ## Credit
 
